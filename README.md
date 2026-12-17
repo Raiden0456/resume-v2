@@ -7,7 +7,8 @@ The game lives at `rally.html`; the little car doing donuts on the résumé link
 Serve over HTTP rather than opening the HTML as a local file so the modules and résumé data can load.
 
 Arrow keys or WASD drive, Space pulls the handbrake, E opens the nearby project,
-M opens instant travel to any project, R restarts at the latest checkpoint, and Escape pauses. On touch devices, turn to landscape:
+M opens instant travel to any project, R restarts at the latest checkpoint, and Escape pauses.
+G toggles the ghost, T the Chauffeur, P photo mode; a standard gamepad also works. On touch devices, turn to landscape:
 drag on the left half to steer; hold the right half to accelerate, slide up to
 drift, or slide down to brake and reverse. Even moderate turns at speed start a slide;
 a short handbrake tap helps initiate it, and throttle sustains it after release.
@@ -15,17 +16,17 @@ Quick countersteering catches the rear, with grip returning
 progressively and most of the cornering momentum retained. Sound is optional. Discovered places
 are saved in local storage. The game needs WebGL 2.
 
-Graphics default to Balanced: up to 60 FPS, a 2.1 megapixel rendering budget
-and dynamic shadows updated on every rendered frame, in sync with the car. Open the driving guide with
+Graphics default to Balanced: up to 60 FPS, a 2.1 megapixel budget that scales
+down under load, and a moon shadow map refreshed as the camera moves. Open the driving guide with
 Escape or the help button to pick Energy saver (30 FPS, no dynamic shadows) or
-High detail (sharper shadows, larger pixel budget); the choice is saved on this device. Physics runs at the same fixed rate in every mode.
+High detail (120 FPS, sharper shadows, larger pixel budget); the choice is saved on this device. Physics runs at the same fixed rate in every mode.
 The intro is a still view. Rendering stops while a menu is open, the window is
 unfocused, the tab is hidden, or the phone shows the rotation notice. Project
 camera motion runs at up to 30 FPS; pausing it stops rendering after the camera
 settles. Terrain tiles and scenery batches are culled outside the camera view.
-Shaders and sign/effect textures are prepared during loading. Headlights and
-local lights keep a fixed shader configuration as they turn on and off, avoiding
-new lighting shader compilations during jumps, crashes and visits to new areas.
+Shaders and sign/effect textures are prepared during loading. Local lights are
+additive glow sprites rather than scene lights, so turning them on and off never
+adds lighting shader compilations during jumps, crashes and visits to new areas.
 
 Every lookout is a checkpoint, saved as you drive through its coloured marker.
 Brake to a stop there: the camera moves closer and E becomes available. Press E
@@ -45,7 +46,9 @@ this device. The Projects list keeps every split available for review. Reading,
 help and other pauses stop the clock; checkpoint restarts and recoveries keep
 the elapsed time. Instant travel, including jumping to Rowte, ends the attempt.
 New run returns to the start circle and arms a fresh timer. Results from the
-older Rowte-to-Highway route are kept separate from this longer course.
+older Rowte-to-Highway route are kept separate from this longer course. Each
+descent finishes against medal times and a ghost replay of your best run, and the weather (snow up top,
+fireflies and mist down low) can be switched off in the driving guide.
 
 The 840 × 980 map contains a roughly 2.5 km downhill course with a 300 metre descent.
 Nine lookout stops run from the latest work, Rowte.io at the summit, to Highway
@@ -83,13 +86,13 @@ keeps them still. The drive through both camps and all checkpoints stays clear.
 Project content, including descriptions and project-specific roles, comes from
 `resume.json`, revalidated on each game load. Go appears first in the technology
 tags so it stays visible in the four-tag roadside previews. The map's visual identities and
-coordinates, road stages and rocky terrain are in `js/rally/world.js`; terrain rendering is in
-`js/rally/terrain.js`, water and crossing meshes are in `js/rally/water.js`,
-car handling is in `js/rally/physics.js`, and lookout interactions and camera
-transitions are in `js/rally/stops.js` and `js/rally/camera.js`.
-Descent splits are in `js/rally/timing.js`; fall recovery and its visual effect
-are in `js/rally/recovery.js` and `js/rally/effects.js`.
-Camp scenery and animated project details are in `js/rally/atmosphere.js`.
+coordinates, road stages and rocky terrain are in `js/rally/world/world.js`; terrain rendering is in
+`js/rally/render/environment/terrain.js`, water and crossing meshes are in `js/rally/render/environment/water.js`,
+car handling is in `js/rally/sim/physics.js`, and lookout interactions and camera
+transitions are in `js/rally/sim/stops.js` and `js/rally/render/camera.js`.
+Descent splits are in `js/rally/sim/timing.js`; fall recovery and its visual effect
+are in `js/rally/sim/recovery.js` and `js/rally/render/effects.js`.
+Camp scenery and animated project details are in `js/rally/render/environment/atmosphere.js`.
 The import map in `rally.html` gives all game modules one shared release version;
 bump its version and the boot/CSS URLs together when publishing changes to avoid
 mixing cached modules from different releases.
@@ -100,5 +103,5 @@ are generated locally; the résumé page does not load the 3D engine.
 Run the physics, content coverage and persistence checks with:
 
 ```sh
-node --test tests/rally*.test.mjs
+node --test "js/rally/**/*.test.mjs"
 ```

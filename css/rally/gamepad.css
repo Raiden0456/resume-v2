@@ -1,0 +1,42 @@
+.pad-glyph { display: inline-flex; justify-content: center; align-items: center; box-sizing: border-box; min-width: 19px; height: 19px; padding: 0 4px; border: 1px solid #a4b1b442; border-bottom-width: 2px; border-radius: 3px; font-style: normal; font-size: 8px; line-height: 1; letter-spacing: 0; color: #d0d6cd; background: #222b3480; }
+.pad-glyph-face { width: 19px; padding: 0; border-radius: 50%; }
+.pad-glyph-a { color: #98c379; border-color: #98c37970; }
+.pad-glyph-b { color: #dd735f; border-color: #dd735f70; }
+.pad-glyph-x { color: #e7e2d0; border-color: #e7e2d060; }
+.pad-glyph-y { color: #e5c07b; border-color: #e5c07b70; }
+.pad-glyph-trigger { height: 21px; border-radius: 9px 9px 3px 3px; border-bottom-width: 1px; border-top-width: 2px; }
+.pad-glyph-bumper { height: 15px; border-radius: 7px 7px 2px 2px; border-bottom-width: 1px; }
+.pad-glyph-stick { width: 19px; padding: 0; border-width: 1px; border-radius: 50%; box-shadow: 0 0 0 2px #222b34, 0 0 0 3px #a4b1b442; margin: 0 3px; }
+.pad-glyph-menu { height: 15px; padding: 0 6px; border-radius: 8px; border-bottom-width: 1px; font-size: 7px; }
+
+.pad-hints, .pad-swap { display: none; }
+.pad-hints { align-items: center; gap: 15px; }
+.pad-hints > span { display: flex; gap: 4px; align-items: center; font-size: 8px; color: #a6b2b2; white-space: nowrap; }
+.gamepad-active .pad-hints { display: flex; }
+.gamepad-active .pad-swap { display: inline-flex; }
+.gamepad-active .desktop-hints, .gamepad-active .mobile-hints { display: none; }
+.gamepad-active :is(#travel-button, #details-button, #checkpoint-button) kbd { display: none; }
+#travel-button .pad-swap { margin-left: 3px; }
+#checkpoint-button .pad-swap { margin-left: auto; }
+
+.pad-guide { margin: 24px 0; padding: 16px; border: 1px solid #92a09a35; border-radius: 4px; }
+.pad-guide h3 { color: var(--rally-paper); font-size: 11px; font-weight: 400; }
+.pad-guide-idle { margin-top: 9px; font-size: 10px; }
+.pad-guide-map { display: none; gap: 9px; margin: 14px 0 6px; }
+.pad-guide-map > div { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.pad-guide-map dt { display: flex; align-items: center; gap: 4px; font-size: 10px; color: #73867d; }
+.pad-guide-map dd { font-size: 10px; }
+.pad-vibration { display: none; align-items: center; gap: 10px; min-height: 44px; margin-top: 6px; color: var(--rally-paper); font-size: 11px; cursor: pointer; }
+.pad-vibration input { width: 18px; height: 18px; margin: 0; accent-color: #dd735f; }
+.pad-vibration input:focus-visible { outline: 2px solid var(--rally-red); outline-offset: 3px; }
+.gamepad-connected .pad-guide-map { display: grid; }
+.gamepad-connected .pad-guide-idle { display: none; }
+.gamepad-connected .pad-vibration, .has-phone-vibration .pad-vibration { display: flex; }
+
+@media (max-width: 900px), (pointer: coarse) {
+  .pad-hints { gap: 9px; }
+  .pad-hints > span { font-size: 7px; }
+  .pad-hints > span:last-child { display: none; }
+}
+
+.gamepad-active dialog :is(button, select, input, a):focus { outline: 2px solid var(--rally-red); outline-offset: 3px; }
