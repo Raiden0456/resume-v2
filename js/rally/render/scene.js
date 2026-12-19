@@ -21,6 +21,7 @@ import { PALETTE } from "./palette.js";
 import { makeCar } from "./car-model.js";
 import { makeTrails } from "./trails.js";
 import { createMoonShadow } from "./moon-shadow.js";
+import { createLightPool } from "./light-pool.js";
 import { createResolutionGovernor } from "./resolution-governor.js";
 
 const clamp = THREE.MathUtils.clamp;
@@ -53,20 +54,22 @@ export function createScene(canvas, landmarks, { quality = "balanced" } = {}) {
   const moonShadow = createMoonShadow(moon);
   moonShadow.setMapSize(profile.shadowSize || FALLBACK_SHADOW_SIZE);
   scene.add(moon, moon.target);
+  const lightPool = createLightPool(scene, profile.pointLights);
+  const lightFocus = new THREE.Vector3();
   const routes = ROUTES;
   const isRoad = createRoadQuery(landmarks);
   const groundReady = makeGround(scene, routes, landmarks);
   const batch = createBatch(scene);
   const updateWater = makeWater(scene, batch);
-  buildCrossings(scene, batch);
-  landmarks.forEach((sight) => buildLandmark(batch, sight));
-  const scenery = buildScenery(batch, landmarks, isRoad, routes);
-  const atmosphere = createAtmosphere(scene, batch, landmarks);
+  buildCrossings(scene, batch, lightPool);
+  landmarks.forEach((sight) => buildLandmark(batch, sight, lightPool));
+  const scenery = buildScenery(batch, landmarks, isRoad, routes, lightPool);
+  const atmosphere = createAtmosphere(scene, batch, landmarks, lightPool);
   const obstacles = [...landmarks, ...atmosphere.obstacles, ...scenery];
   const obstaclesNear = obstacleIndex(obstacles);
   batch.finish();
   const car = makeCar(scene);
-  const crashEffect = createCrashEffect(scene);
+  const crashEffect = createCrashEffect(scene, lightPool);
   const splashEffect = createSplashEffect(scene),
     fireworks = createFireworks(scene);
   const updateTrails = makeTrails(scene);
@@ -106,6 +109,15 @@ export function createScene(canvas, landmarks, { quality = "balanced" } = {}) {
       for (const material of entries) if (material) materials.add(material);
     });
     return materials;
+  };
+  const lightingVariants = () => {
+    const variants = new Map();
+    for (const { shadows, pointLights } of [...Object.values(GRAPHICS_PROFILES), profile]) {
+      const key = `${shadows}:${pointLights}`;
+      variants.delete(key);
+      variants.set(key, { shadows, pointLights });
+    }
+    return variants.values();
   };
   const governor = createResolutionGovernor();
   let width = 0,
@@ -151,17 +163,19 @@ export function createScene(canvas, landmarks, { quality = "balanced" } = {}) {
     async prepare() {
       await groundReady;
       try {
-        for (const shadows of [!profile.shadows, profile.shadows]) {
-          renderer.shadowMap.enabled = shadows;
+        for (const variant of lightingVariants()) {
+          renderer.shadowMap.enabled = variant.shadows;
+          lightPool.resize(variant.pointLights);
           await renderer.compileAsync(scene, camera);
+          if (!variant.shadows) continue;
+          // compileAsync never sees the shadow pass depth programs, which are keyed by light count.
+          followMoonShadow();
+          renderer.shadowMap.needsUpdate = true;
+          renderer.render(scene, camera);
         }
-        // The shadow pass has its own depth programs that compileAsync never sees.
-        renderer.shadowMap.enabled = true;
-        followMoonShadow();
-        renderer.shadowMap.needsUpdate = true;
-        renderer.render(scene, camera);
       } finally {
         renderer.shadowMap.enabled = profile.shadows;
+        lightPool.resize(profile.pointLights);
         if (!profile.shadows) moonShadow.setMapSize(FALLBACK_SHADOW_SIZE);
       }
       const textures = new Set();
@@ -183,15 +197,17 @@ export function createScene(canvas, landmarks, { quality = "balanced" } = {}) {
     async setQuality(next) {
       if (!Object.hasOwn(GRAPHICS_PROFILES, next) || next === quality) return;
       const shadowsChanged = profile.shadows !== GRAPHICS_PROFILES[next].shadows;
+      const lightsChanged = lightPool.size !== GRAPHICS_PROFILES[next].pointLights;
       quality = next;
       profile = GRAPHICS_PROFILES[quality];
       renderer.shadowMap.enabled = profile.shadows;
       moonShadow.setMapSize(profile.shadowSize || FALLBACK_SHADOW_SIZE);
       governor.reset();
       resize();
-      if (!shadowsChanged) return;
+      if (lightsChanged) lightPool.resize(profile.pointLights);
+      if (!shadowsChanged && !lightsChanged) return;
       // Three.js keeps the cached program until the material itself is invalidated.
-      for (const material of sceneMaterials()) material.needsUpdate = true;
+      if (shadowsChanged) for (const material of sceneMaterials()) material.needsUpdate = true;
       await renderer.compileAsync(scene, camera);
     },
     reportFrame(intervalMs, targetIntervalMs = 1000 / Math.min(profile.fps, FALLBACK_REFRESH_HZ)) {
@@ -215,14 +231,12 @@ export function createScene(canvas, landmarks, { quality = "balanced" } = {}) {
         : Math.sin(elapsed * 26) * Math.min(state.speed / 2000, 0.015);
       car.body.position.y = reducedMotion ? 0 : state.suspension;
       const headlightsOn = state.grounded && !state.inWater && !view.parked && !view.crashed;
-      car.beams.forEach((beam) => {
-        beam.visible = headlightsOn;
-      });
       car.group.updateMatrix();
-      const headlight = car.headlight;
-      headlight.light.position.copy(headlight.position).applyMatrix4(car.group.matrix);
-      headlight.light.target.position.copy(headlight.target).applyMatrix4(car.group.matrix);
-      headlight.light.intensity = headlightsOn ? headlight.intensity : 0;
+      for (const headlight of car.headlights) {
+        headlight.light.position.copy(headlight.position).applyMatrix4(car.group.matrix);
+        headlight.light.target.position.copy(headlight.target).applyMatrix4(car.group.matrix);
+        headlight.light.intensity = headlightsOn ? headlight.intensity : 0;
+      }
       car.setLamps(!view.parked);
       const ground = driveHeightAt(state.x, state.z, state.y + 0.7),
         clearance = Math.max(0, state.y - ground);
@@ -265,6 +279,7 @@ export function createScene(canvas, landmarks, { quality = "balanced" } = {}) {
       fireworks.update(dt);
       atmosphere.update(dt, reducedMotion, state);
       if (!reducedMotion && dt) updateWater(dt);
+      lightPool.update(lightFocus.set(state.x, state.y, state.z), dt, reducedMotion);
       rings.forEach((ring, index) => {
         const checkpoint = landmarks[index] === view.checkpoint;
         ring.material.opacity = checkpoint
@@ -276,23 +291,23 @@ export function createScene(canvas, landmarks, { quality = "balanced" } = {}) {
       });
       renderer.render(scene, camera);
     },
-    project(x, y, z, absolute = false) {
+    project(x, y, z, absolute = false, out = { x: 0, y: 0, visible: false }) {
       const base = absolute ? 0 : (labelHeights.get(`${x},${z}`) ?? terrainHeight(x, z));
       projection.set(x, base + y, z).project(camera);
-      return {
-        x: ((projection.x + 1) * width) / 2,
-        y: ((1 - projection.y) * height) / 2,
-        visible:
-          projection.z > -1 &&
-          projection.z < 1 &&
-          Math.abs(projection.x) < 1.1 &&
-          Math.abs(projection.y) < 1.1,
-      };
+      out.x = ((projection.x + 1) * width) / 2;
+      out.y = ((1 - projection.y) * height) / 2;
+      out.visible =
+        projection.z > -1 &&
+        projection.z < 1 &&
+        Math.abs(projection.x) < 1.1 &&
+        Math.abs(projection.y) < 1.1;
+      return out;
     },
     snapCamera(state) {
       lookAhead.set(Math.sin(state.heading) * 10, 0, -Math.cos(state.heading) * 10);
       target.set(state.x + lookAhead.x, state.y + 2, state.z + lookAhead.z);
       cameraRig.snap(target);
+      lightPool.snap();
     },
   };
 }

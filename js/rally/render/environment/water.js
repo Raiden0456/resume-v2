@@ -7,6 +7,9 @@ import {
   crossingSections,
   terrainHeight,
 } from "../../world/world.js";
+import { LIGHT_PRESETS } from "../light-presets.js";
+
+const JUMP_SIGN = { outside: 0.65, reach: 0.7, height: 3.1 };
 
 function stripGeometry(rows) {
   const positions = [],
@@ -131,7 +134,7 @@ export function makeWater(scene, batch) {
   return update;
 }
 
-export function buildCrossings(scene, batch) {
+export function buildCrossings(scene, batch, lightPool) {
   const deckMaterial = new THREE.MeshLambertMaterial({
     color: "#879288",
     side: THREE.DoubleSide,
@@ -280,23 +283,20 @@ export function buildCrossings(scene, batch) {
         }
       }
       for (const side of [-1, 1]) {
-        const { x, z } = crossingPoint(crossing, -crossing.gap, side * (crossing.halfWidth + 0.65)),
+        const { x, z } = crossingPoint(
+            crossing,
+            -crossing.gap,
+            side * (crossing.halfWidth + JUMP_SIGN.outside),
+          ),
           y = crossingDeckHeight(crossing, -crossing.gap);
+        const signX = x + side * JUMP_SIGN.reach,
+          signY = y + JUMP_SIGN.height;
         add("cylinder", "#afb7a5", x, y + 1.8, z, 0.1, 3.6, 0.1);
-        add(
-          "box",
-          "#e5bd73",
-          x + side * 0.7,
-          y + 3.1,
-          z,
-          1.3,
-          0.8,
-          0.08,
-          0,
-          -crossing.heading,
-          0,
-          "light",
-        );
+        add("box", "#e5bd73", signX, signY, z, 1.3, 0.8, 0.08, 0, -crossing.heading, 0, "light");
+        lightPool.register({
+          ...LIGHT_PRESETS.jumpSign,
+          position: new THREE.Vector3(signX, signY, z),
+        });
       }
     }
   }

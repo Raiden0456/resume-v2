@@ -1,6 +1,12 @@
-const DARK = "#282e36";
+import { Color, Vector3 } from "../../../vendor/three/three.module.min.js";
+import { terrainHeight } from "../../world/world.js";
+import { LIGHT_PRESETS } from "../light-presets.js";
 
-export function buildLandmark(batch, sight) {
+const DARK = "#282e36";
+const MARKER_SIGN = { x: -2.8, z: -1 };
+const MARKER_LIGHT = { height: 3.1, forward: 0.5 };
+
+export function buildLandmark(batch, sight, lightPool) {
   const add = batch.building(sight.x, sight.z);
   const c = sight.color,
     wall = "#778080",
@@ -575,8 +581,20 @@ export function buildLandmark(batch, sight) {
   deck("box", "#8e9b85", side * 7, 0.65, 0, 0.12, 0.12, 10);
   deck("box", "#af9b76", 0, 0.7, -5.2, 3.8, 0.18, 0.85);
   deck("box", "#7f8f7b", 0, 1.25, -5.65, 3.8, 0.9, 0.13);
-  batch.add("box", "#7f8782", mx - 2.8, 1.1, mz - 1, 0.13, 2.2, 0.13);
-  batch.add("box", c, mx - 2.8, 2.3, mz - 1, 1.6, 0.7, 0.18, 0, 0, 0, "light");
+  const signX = mx + MARKER_SIGN.x,
+    signZ = mz + MARKER_SIGN.z;
+  batch.add("box", "#7f8782", signX, 1.1, signZ, 0.13, 2.2, 0.13);
+  batch.add("box", c, signX, 2.3, signZ, 1.6, 0.7, 0.18, 0, 0, 0, "light");
+  const { tint, ...lookoutLight } = LIGHT_PRESETS.lookout;
+  lightPool.register({
+    ...lookoutLight,
+    color: new Color(lookoutLight.color).lerp(new Color(c), tint),
+    position: new Vector3(
+      signX,
+      terrainHeight(signX, signZ) + MARKER_LIGHT.height,
+      signZ + MARKER_LIGHT.forward,
+    ),
+  });
   for (const offset of [-2.5, 2.5]) {
     batch.add("cylinder", "#657078", mx + offset, 0.5, mz + 2, 0.16, 1, 0.16);
     batch.add(

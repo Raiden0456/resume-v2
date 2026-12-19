@@ -1,0 +1,11 @@
+.stamp[data-kind="secret"] .stamp-count { display: block; color: var(--accent-yellow); }
+
+.crash-tint { position: fixed; z-index: 3; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, color-mix(in srgb, var(--accent-red) 45%, transparent) 100%); }
+.crash-tint.is-hit-a { animation: crash-tint-a 300ms ease-out; }
+.crash-tint.is-hit-b { animation: crash-tint-b 300ms ease-out; }
+@keyframes crash-tint-a { from { opacity: 1; } to { opacity: 0; } }
+@keyframes crash-tint-b { from { opacity: 1; } to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .crash-tint { display: none; }
+}

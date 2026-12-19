@@ -7,6 +7,7 @@ export const GRAPHICS_PROFILES = Object.freeze({
     antialias: false,
     shadows: false,
     shadowSize: 0,
+    pointLights: 0,
   },
   balanced: {
     fps: 60,
@@ -16,6 +17,7 @@ export const GRAPHICS_PROFILES = Object.freeze({
     antialias: true,
     shadows: true,
     shadowSize: 1536,
+    pointLights: 2,
   },
   high: {
     fps: 120,
@@ -25,6 +27,7 @@ export const GRAPHICS_PROFILES = Object.freeze({
     antialias: true,
     shadows: true,
     shadowSize: 2048,
+    pointLights: 4,
   },
 });
 

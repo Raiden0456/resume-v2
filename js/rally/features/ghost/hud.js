@@ -1,4 +1,5 @@
 import { formatTime } from "../../sim/timing.js";
+import { createToggle } from "../../ui/toggle.js";
 import { MEDALS, medalFor } from "./medals.js";
 
 const DATE_FORMATTER = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" });
@@ -8,26 +9,6 @@ function element(tag, className, text) {
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
-}
-
-export function createTargetChip() {
-  const root = element("div", "ghost-target");
-  const label = element("span", "ghost-target-label");
-  const value = element("strong", "ghost-target-value");
-  root.hidden = true;
-  root.append(label, value);
-  return {
-    root,
-    hide() {
-      root.hidden = true;
-    },
-    show(medalId, labelText, valueText) {
-      root.dataset.medal = medalId;
-      label.textContent = labelText;
-      value.textContent = valueText;
-      root.hidden = false;
-    },
-  };
 }
 
 function boardRow(entry, place) {
@@ -57,13 +38,8 @@ export function createBoard(onToggle) {
     "ghost-board-targets",
     MEDALS.map((medal) => `${medal.label} ${formatTime(medal.time)}`).join(" · "),
   );
-  const toggle = element("button", "ghost-toggle", "Race the ghost ");
-  const toggleState = element("span");
-  toggle.type = "button";
-  toggle.setAttribute("role", "switch");
-  toggle.append(toggleState);
-  toggle.addEventListener("click", () => onToggle(toggle.getAttribute("aria-checked") !== "true"));
-  root.append(title, list, empty, targets, toggle);
+  const toggle = createToggle({ label: "Race the ghost", hint: "Replays your best descent. G toggles it.", onChange: onToggle });
+  root.append(title, list, empty, targets, toggle.root);
   return {
     root,
     render(board) {
@@ -72,8 +48,7 @@ export function createBoard(onToggle) {
       empty.hidden = Boolean(board.length);
     },
     setGhostShown(shown) {
-      toggle.setAttribute("aria-checked", String(shown));
-      toggleState.textContent = shown ? "on" : "off";
+      toggle.set(shown);
     },
   };
 }

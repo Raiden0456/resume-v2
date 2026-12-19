@@ -1,6 +1,7 @@
 import { SPAWN } from "../world/world.js";
 
 const CHECKPOINT_KEY = "resume-rally-checkpoint-v1";
+const READY_SECONDS = 0.4;
 
 export class RallyStops {
   constructor(landmarks, storage) {
@@ -62,7 +63,13 @@ export class RallyStops {
     // Require a settled stop to enter preview, then tolerate small residual motion until leaving it.
     const stopped = nearby && car.speed < (this.ready ? 1.8 : 0.8);
     this.stoppedFor = stopped ? this.stoppedFor + Math.max(0, Math.min(dt, 0.1)) : 0;
-    this.ready = Boolean(stopped && this.stoppedFor >= 0.4);
+    this.ready = Boolean(stopped && this.stoppedFor >= READY_SECONDS);
+  }
+
+  settle() {
+    if (!this.nearby) return;
+    this.stoppedFor = READY_SECONDS;
+    this.ready = true;
   }
 
   open() {

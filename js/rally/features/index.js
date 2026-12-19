@@ -1,4 +1,4 @@
-export const FEATURES = ["gamepad", "ghost", "weather", "tour", "photo"];
+export const FEATURES = ["gamepad", "ghost", "weather", "tour", "photo", "stamps", "opener", "hints", "receipt"];
 
 const ASSET_VERSION = new URL(import.meta.url).searchParams.get("v") || "";
 

@@ -1,9 +1,6 @@
 import { CAPTION_BRAND } from "./capture.js";
 import { LOOKS, MAX_LOOK_LAYERS, layerBackground } from "./looks.js";
 
-const SVG_NS = "http://www.w3.org/2000/svg";
-const CAMERA_ICON_PATHS = ["M3 8h4l2-3h6l2 3h4v11H3V8Z", "M12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"];
-
 function element(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -14,24 +11,6 @@ function element(tag, className, text) {
 function barButton(label, className, onClick) {
   const button = element("button", `photo-button ${className}`, label);
   button.type = "button";
-  button.addEventListener("click", onClick);
-  return button;
-}
-
-export function createHeaderButton(onClick) {
-  const button = element("button", "hud-button photo-open");
-  button.type = "button";
-  button.title = "Photo mode (P)";
-  button.setAttribute("aria-label", "Photo mode");
-  const icon = document.createElementNS(SVG_NS, "svg");
-  icon.setAttribute("viewBox", "0 0 24 24");
-  icon.setAttribute("aria-hidden", "true");
-  for (const shape of CAMERA_ICON_PATHS) {
-    const path = document.createElementNS(SVG_NS, "path");
-    path.setAttribute("d", shape);
-    icon.append(path);
-  }
-  button.append(icon);
   button.addEventListener("click", onClick);
   return button;
 }
@@ -50,7 +29,7 @@ export function createPanel({ onLook, onCaption, onSave, onClose }) {
   const stage = element("span", "photo-caption-stage"),
     altitude = element("span", "photo-caption-altitude");
   const strip = element("div", "photo-caption");
-  strip.append(element("strong", "", CAPTION_BRAND), element("i", "", "/"), stage, altitude);
+  strip.append(element("strong", "", CAPTION_BRAND), element("i", "", "·"), stage, altitude);
   const lookButtons = LOOKS.map((look) => barButton(look.label, "photo-look-button", () => onLook(look.id)));
   const looks = element("div", "photo-looks");
   looks.setAttribute("role", "group");
@@ -61,8 +40,8 @@ export function createPanel({ onLook, onCaption, onSave, onClose }) {
   status.setAttribute("role", "status");
   const hint = element("span", "photo-hint");
   hint.append(
-    element("span", "photo-hint-mouse", "DRAG ORBIT / WHEEL ZOOM / ARROWS NUDGE"),
-    element("span", "photo-hint-touch", "DRAG ORBIT / PINCH ZOOM / TWO FINGERS NUDGE"),
+    element("span", "photo-hint-mouse", "drag to orbit · wheel to zoom · arrows to nudge"),
+    element("span", "photo-hint-touch", "drag to orbit · pinch to zoom · two fingers to nudge"),
   );
   const saveButton = barButton("Save ↓", "photo-save", onSave);
   const closeButton = barButton("Close ×", "photo-close", onClose);

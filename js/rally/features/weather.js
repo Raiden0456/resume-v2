@@ -1,4 +1,5 @@
 import { createSnow, createFireflies, createMist } from "./weather/particles.js";
+import { createToggle } from "../ui/toggle.js";
 import { snowAmount, lowlandAmount, starTime, hash, loadSettings, saveSettings } from "./weather/zones.js";
 
 export const styles = true;
@@ -18,28 +19,6 @@ const WISH_LINE = "Make a wish. Or a pull request.";
 function stageCeiling(world, name) {
   const stage = world.ROUTES.find((route) => route.name === name);
   return Math.max(...stage.points.map((point) => point[2]));
-}
-
-function createToggle(enabled, onChange) {
-  const wrapper = document.createElement("div");
-  wrapper.className = "weather-setting";
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "weather-toggle";
-  const hint = document.createElement("p");
-  hint.textContent = "Snow up top, fireflies and mist down low.";
-  wrapper.append(button, hint);
-  function render(value) {
-    button.setAttribute("aria-pressed", String(value));
-    button.textContent = value ? "Weather · on" : "Weather · off";
-  }
-  render(enabled);
-  button.addEventListener("click", () => {
-    const value = button.getAttribute("aria-pressed") !== "true";
-    render(value);
-    onChange(value);
-  });
-  return wrapper;
 }
 
 export default async function (game) {
@@ -76,13 +55,16 @@ export default async function (game) {
   for (const layer of layers) layer.object.visible = false;
   applyQuality(game.quality());
 
-  game.hud.mount(
-    createToggle(settings.enabled, (enabled) => {
+  const toggle = createToggle({
+    label: "Weather",
+    hint: "Snow up top, fireflies and mist down low.",
+    checked: settings.enabled,
+    onChange(enabled) {
       settings.enabled = enabled;
       saveSettings(game.storage, settings);
-    }),
-    "help",
-  );
+    },
+  });
+  game.hud.mount(toggle.root, "settings");
   game.events.on("quality", ({ quality }) => applyQuality(quality));
 
   function setVisible(layer, visible) {

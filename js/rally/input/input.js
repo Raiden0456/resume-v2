@@ -31,12 +31,12 @@ export class RallyInput {
         /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)
       )
         return;
-      const interactive = event.target.closest("button, a, dialog");
-      if (this.enabled && DRIVE_KEYS.has(event.code) && !interactive) {
+      const inDialog = Boolean(event.target.closest("dialog"));
+      if (this.enabled && DRIVE_KEYS.has(event.code) && !inDialog && !event.target.closest("button, a")) {
         event.preventDefault();
         this.keys.add(event.code);
       }
-      if (!event.repeat && !interactive && this.isAction(event.code)) {
+      if (!event.repeat && !inDialog && this.isAction(event.code)) {
         // Escape's default action would immediately close a dialog opened by this same key event.
         event.preventDefault();
         this.dispatch(event.code);

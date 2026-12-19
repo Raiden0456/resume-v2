@@ -30,6 +30,7 @@ export default async function (game) {
   const autopilot = createAutopilot({ pace: CHAUFFEUR_PACE });
   const watchdog = createWatchdog();
   const output = { throttle: 0, steer: 0, handbrake: false };
+  const coarsePointer = window.matchMedia("(pointer: coarse)");
   let started = false,
     phase = "off",
     removeSource = null,
@@ -44,10 +45,11 @@ export default async function (game) {
     enabledLastFrame = false;
 
   const hud = createTourHud(game, {
-    onToggle: () => afterClick(phase === "off" ? engage : handBack),
-    onEngage: () => afterClick(engage),
-    onExplore: explore,
-    onDriveOn: () => afterClick(driveOn),
+    onEngage: () => {
+      game.closeSheet();
+      afterClick(engage);
+    },
+    onToggle: () => afterClick(toggle),
   });
 
   function afterClick(action) {
@@ -129,11 +131,11 @@ export default async function (game) {
     resume();
     removeSource = input.addSource(drive);
     hud.setActive(true);
-    game.announce(
-      abandoned
-        ? "Chauffeur driving. Timed run abandoned."
-        : "Chauffeur driving. Touch the controls to take the wheel back.",
-    );
+    const takeBack = coarsePointer.matches
+      ? "Touch the controls to take the wheel back."
+      : "Press T or any arrow key to take the wheel back.";
+    if (abandoned) game.announce("Timed run abandoned. The chauffeur is driving.");
+    else game.hud.speak(`Chauffeur driving. ${takeBack}`);
   }
 
   function release(message) {
@@ -155,10 +157,6 @@ export default async function (game) {
     if (stops.viewing) input.dispatch(PROJECT_KEY);
     servedIndex = targetIndex;
     resume();
-  }
-
-  function explore() {
-    if (phase === "waiting" && stops.ready) input.dispatch(PROJECT_KEY);
   }
 
   function toggle() {
@@ -241,7 +239,7 @@ export default async function (game) {
   input.surface.addEventListener("pointerdown", (event) => {
     if (phase !== "off" && input.enabled && event.pointerType !== "mouse") release(WHEEL_BACK);
   });
-  input.bindAction(TOGGLE_KEY, toggle, "Chauffeur: the car drives itself, lookout by lookout");
+  input.bindAction(TOGGLE_KEY, toggle);
 
   return {
     update(dt, frame) {

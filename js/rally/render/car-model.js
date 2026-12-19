@@ -6,7 +6,19 @@ const LAMPS = [
   { on: "#e87566", off: "#4a2a26" },
   { on: "#fff0bd", off: "#5f5c50" },
 ];
-const HEADLIGHT = { intensity: 30, distance: 24, angle: 0.47, penumbra: 0.75, decay: 1.1 };
+const HEADLIGHT = {
+  color: "#ffedb5",
+  intensity: 160,
+  distance: 40,
+  angle: 0.36,
+  penumbra: 0.55,
+  decay: 1,
+  height: 1.1,
+  front: -2.1,
+  reach: -20,
+  spread: 3,
+};
+const HEADLIGHT_MOUNTS = [-0.8, 0.8];
 
 export function makeCar(scene) {
   const group = new THREE.Group();
@@ -123,51 +135,24 @@ export function makeCar(scene) {
       wheels.push({ wheel, steering, front: z < 0 });
       box("#282e2f", x, 0.55, z + 0.6, 0.4, 0.55, 0.08, group);
     }
-  const beamCanvas = document.createElement("canvas");
-  beamCanvas.width = 128;
-  beamCanvas.height = 256;
-  const beamContext = beamCanvas.getContext("2d");
-  const gradient = beamContext.createLinearGradient(0, 0, 0, 256);
-  gradient.addColorStop(0, "rgba(255,236,177,0)");
-  gradient.addColorStop(0.5, "rgba(255,236,177,.055)");
-  gradient.addColorStop(1, "rgba(255,244,204,.2)");
-  beamContext.fillStyle = gradient;
-  beamContext.beginPath();
-  beamContext.moveTo(0, 0);
-  beamContext.lineTo(128, 0);
-  beamContext.lineTo(69, 256);
-  beamContext.lineTo(59, 256);
-  beamContext.closePath();
-  beamContext.fill();
-  const beamMaterial = new THREE.MeshBasicMaterial({
-    map: new THREE.CanvasTexture(beamCanvas),
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-  });
-  const beams = [];
-  for (const x of [-0.8, 0.8]) {
-    const beam = new THREE.Mesh(new THREE.PlaneGeometry(7, 15), beamMaterial);
-    beam.rotation.x = -Math.PI / 2;
-    beam.position.set(x, 0.07, -9.8);
-    group.add(beam);
-    beams.push(beam);
-  }
-  const headlight = {
-    light: new THREE.SpotLight(
-      "#ffedb5",
+  const headlights = HEADLIGHT_MOUNTS.map((mountX) => {
+    const light = new THREE.SpotLight(
+      HEADLIGHT.color,
       HEADLIGHT.intensity,
       HEADLIGHT.distance,
       HEADLIGHT.angle,
       HEADLIGHT.penumbra,
       HEADLIGHT.decay,
-    ),
-    intensity: HEADLIGHT.intensity,
-    position: new THREE.Vector3(0, 1.2, -2),
-    target: new THREE.Vector3(0, 0, -13),
-  };
-  // Outside the hideable car group: hiding a light would recompile every lit shader.
-  scene.add(headlight.light, headlight.light.target);
+    );
+    // Outside the hideable car group: hiding a light would recompile every lit shader.
+    scene.add(light, light.target);
+    return {
+      light,
+      intensity: HEADLIGHT.intensity,
+      position: new THREE.Vector3(mountX, HEADLIGHT.height, HEADLIGHT.front),
+      target: new THREE.Vector3(mountX * HEADLIGHT.spread, 0, HEADLIGHT.reach),
+    };
+  });
   const panels = new THREE.MeshLambertMaterial();
   for (const parent of [body, group]) {
     const parts = parent.children.filter(
@@ -208,5 +193,5 @@ export function makeCar(scene) {
   const setLamps = (on) => {
     for (const lampColor of lampColors) lampColor.material.color.copy(on ? lampColor.on : lampColor.off);
   };
-  return { group, body, wheels, beams, headlight, setLamps, shadow };
+  return { group, body, wheels, headlights, setLamps, shadow };
 }

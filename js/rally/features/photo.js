@@ -2,7 +2,8 @@ import { capturePhoto, capturePixelRatio, deliverPhoto, photoFileName } from "./
 import { createGestures } from "./photo/gestures.js";
 import { findLook } from "./photo/looks.js";
 import { createOrbit } from "./photo/orbit.js";
-import { createHeaderButton, createPanel } from "./photo/panel.js";
+import { createModeRow } from "../ui/mode-row.js";
+import { createPanel } from "./photo/panel.js";
 
 export const styles = true;
 
@@ -19,10 +20,10 @@ const MAX_STEP_SECONDS = 0.05;
 const SUPERSAMPLE = { eco: 1, balanced: 2, high: 2 };
 const DESKTOP_PIXEL_CAP = 3840 * 2160;
 const PHONE_PIXEL_CAP = 2560 * 1440;
-const OFF_ROAD_STAGE = "THE SCENIC ROUTE";
+const OFF_ROAD_STAGE = "The scenic route";
 const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] };
 const ZOOM_KEYS = { Equal: KEY_ZOOM_FACTOR, NumpadAdd: KEY_ZOOM_FACTOR, Minus: 1 / KEY_ZOOM_FACTOR, NumpadSubtract: 1 / KEY_ZOOM_FACTOR };
-const OUTCOME_STATUS = { shared: "SHARED", cancelled: "" };
+const OUTCOME_STATUS = { shared: "Shared", cancelled: "" };
 
 function loadPreferences(storage) {
   try {
@@ -77,7 +78,18 @@ export default async function (game) {
   panel.setCaptionShown(preferences.caption);
   for (const layer of panel.lookLayers) game.hud.mount(layer, "overlay");
   game.hud.mount(panel.root, "overlay");
-  game.hud.mount(createHeaderButton(enter), "top");
+  game.hud.mount(
+    createModeRow({
+      label: "Photo mode",
+      hint: "Freeze the drive, orbit the car and save a shot.",
+      key: "P",
+      onClick() {
+        game.closeSheet();
+        enter();
+      },
+    }),
+    "controls",
+  );
 
   function applyCamera() {
     orbit.place(pivot, placement);
@@ -142,8 +154,8 @@ export default async function (game) {
 
   function describeShot() {
     const road = game.world.roadAt(game.car.x, game.car.z);
-    caption.stage = (road?.name || OFF_ROAD_STAGE).toUpperCase();
-    caption.altitude = `ALT ${Math.round(game.pose.y)} M`;
+    caption.stage = road?.name || OFF_ROAD_STAGE;
+    caption.altitude = `alt ${Math.round(game.pose.y)} m`;
     panel.setCaption(caption);
   }
 
@@ -222,17 +234,17 @@ export default async function (game) {
         caption: preferences.caption ? caption : null,
       });
       const outcome = await deliverPhoto(photo, name, coarsePointer.matches);
-      panel.setStatus(OUTCOME_STATUS[outcome] ?? `SAVED ${name}`);
+      panel.setStatus(OUTCOME_STATUS[outcome] ?? `Saved ${name}`);
     } catch (error) {
       console.error("Résumé Rally: the photo could not be saved.", error);
-      panel.setStatus("COULD NOT SAVE THE PHOTO");
+      panel.setStatus("Could not save the photo");
     } finally {
       saving = false;
       panel.saveButton.disabled = false;
     }
   }
 
-  game.input.bindAction("KeyP", enter, "Photo mode");
+  game.input.bindAction("KeyP", enter);
   for (const type of ["travel", "restart", "respawn"]) events.on(type, exit);
   renderer.domElement.addEventListener("webglcontextlost", exit);
   window.addEventListener("resize", () => {

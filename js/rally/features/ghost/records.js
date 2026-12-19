@@ -1,6 +1,6 @@
 import { decodeTrack, encodeTrack } from "./recording.js";
 
-export const STORAGE_KEY = "resume-rally-ghost-v1";
+export const STORAGE_KEY = "resume-rally-ghost-v2";
 export const BOARD_SIZE = 5;
 
 const validEntry = (entry) =>

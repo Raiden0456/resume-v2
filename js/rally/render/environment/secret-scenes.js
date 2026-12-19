@@ -2,6 +2,7 @@ import * as THREE from "../../../vendor/three/three.module.min.js";
 import { RIVER, SNOW_LINE, riverAt, terrainHeight } from "../../world/world.js";
 import { SECRETS, CABLEWAY } from "../../world/secrets.js";
 import { makeGlow } from "../glow.js";
+import { LIGHT_PRESETS } from "../light-presets.js";
 
 const GLOW_GROUND_CLEARANCE = 0.3;
 const LAMP_GLOW = { color: "#ffd9a0", radius: 10, opacity: 0.42 };
@@ -19,6 +20,7 @@ export function buildSecretScenes({
   beacon,
   steam,
   rotor,
+  lightPool,
   palette: { TIMBER, DARK },
 }) {
   const person = (
@@ -137,6 +139,7 @@ export function buildSecretScenes({
       for (const x of [-1.9, 1.9]) add("cylinder", TIMBER, x, 0.8, 3.4, 0.08, 1, 0.08);
       add("cylinder", "#565e5c", 2.9, 1.1, 3.9, 0.06, 2.2, 0.06);
       beacon(site, 2.9, 2.3, 3.9, "#f0c979");
+      lightPool.register({ ...LIGHT_PRESETS.porch, position: site.point(2.9, 2.2, 3.9) });
       for (let i = 0; i < 3; i++)
         add("cylinder", "#8a8f86", (i % 2) * 0.5 - 0.25, 0.04, 4.9 + i * 0.75, 0.42, 0.08, 0.34);
       add("box", "#6d5a45", -2.2, 0.55, 3.3, 0.6, 0.5, 0.6);
@@ -277,6 +280,7 @@ export function buildSecretScenes({
       glow.position.copy(site.point(-1.6, GLOW_GROUND_CLEARANCE, -1.2));
       scene.add(glow);
       animated.push({ object: glow });
+      lightPool.register({ ...LIGHT_PRESETS.lamp, position: site.point(-1.6, 2.4, -1.2) });
       add("cylinder", "#8a8f86", -1.3, 0.35, 0.9, 0.6, 0.7, 0.55);
       const sitYaw = -1.1,
         sitSin = Math.sin(sitYaw),
@@ -373,6 +377,10 @@ export function buildSecretScenes({
       const glow = makeGlow(CABIN_GLOW.color, CABIN_GLOW.radius, CABIN_GLOW.opacity);
       glow.position.y = CABIN_GLOW.height;
       cabin.add(glow);
+      lightPool.register({
+        ...LIGHT_PRESETS.cabin,
+        position: (target) => cabin.localToWorld(target.set(0, CABIN_GLOW.height, 0)),
+      });
       animated.push({
         object: cabin,
         tick(time, still) {
@@ -506,6 +514,7 @@ export function buildSecretScenes({
       const fire = makeGlow(FIRE_GLOW.color, FIRE_GLOW.radius, FIRE_GLOW.opacity);
       fire.position.copy(site.point(0, GLOW_GROUND_CLEARANCE, 0));
       scene.add(fire);
+      lightPool.register({ ...LIGHT_PRESETS.campfire, position: site.point(0, 1.1, 0) });
       animated.push({
         object: fire,
         tick(time, still) {
@@ -562,6 +571,7 @@ export function buildSecretScenes({
       for (const x of [-2.5, -0.7]) add("box", "#63726e", x, 0.85, 0.9, 0.12, 0.4, 0.4);
       add("cylinder", "#565e5c", 2.8, 1.5, 1.6, 0.06, 1.9, 0.06);
       beacon(site, 2.8, 2.5, 1.6, "#f0c979");
+      lightPool.register({ ...LIGHT_PRESETS.porch, position: site.point(2.8, 2.4, 1.6) });
       sign(site, `LOOKOUT / ${Math.round(site.base)} M`, -1.8, 2.3, -2, 3.6, "#dfae5a");
       for (const x of [-3, 3]) solid(frame(site.point(x, 0, 0).x, site.point(x, 0, 0).z), 0.4, 1.5);
     },

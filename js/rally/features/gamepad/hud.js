@@ -1,3 +1,5 @@
+import { createToggle } from "../../ui/toggle.js";
+
 const ACTIVE_CLASS = "gamepad-active";
 const CONNECTED_CLASS = "gamepad-connected";
 
@@ -19,12 +21,12 @@ const GUIDE_ROWS = [
   [GLYPH.rightTrigger, "Accelerate"],
   [GLYPH.leftTrigger, "Brake, then reverse"],
   [`${GLYPH.leftStick} / d-pad`, "Steer"],
-  [`${GLYPH.a} / ${GLYPH.rightBumper}`, "Handbrake / drift"],
-  [GLYPH.x, "Stop, then explore the project"],
+  [`${GLYPH.a} / ${GLYPH.rightBumper}`, "Handbrake, start a slide"],
+  [GLYPH.x, "Read the project at a lookout"],
   [GLYPH.rightStick, "Scroll the story"],
-  [GLYPH.y, "Jump to any project"],
+  [GLYPH.y, "Projects list"],
   [GLYPH.back, "Restart at the last checkpoint"],
-  [GLYPH.start, "Pause / resume"],
+  [GLYPH.start, "Pause, projects and settings"],
   [GLYPH.b, "Close"],
 ];
 const KEY_SWAPS = [
@@ -33,18 +35,7 @@ const KEY_SWAPS = [
   ["#checkpoint-button kbd", GLYPH.back],
 ];
 
-function createHints() {
-  const hints = document.createElement("div");
-  hints.className = "pad-hints";
-  hints.innerHTML =
-    `<span>${GLYPH.rightTrigger}${GLYPH.leftTrigger} accelerate / brake</span>` +
-    `<span>${GLYPH.leftStick} steer</span>` +
-    `<span>${GLYPH.a} let it slide</span>` +
-    `<span>${GLYPH.back} checkpoint</span>`;
-  return hints;
-}
-
-function createGuide(vibrationOn, showVibration) {
+function createGuide(vibrationOn, showVibration, onVibrationChange) {
   const guide = document.createElement("section");
   guide.className = "pad-guide";
   guide.classList.toggle("has-phone-vibration", showVibration);
@@ -53,9 +44,10 @@ function createGuide(vibrationOn, showVibration) {
   guide.innerHTML =
     `<h3 id="pad-guide-title">Gamepad</h3>` +
     `<p class="pad-guide-idle">Press any button on a controller to wake it up.</p>` +
-    `<dl class="pad-guide-map">${rows.join("")}</dl>` +
-    `<label class="pad-vibration"><input type="checkbox" id="pad-vibration" /><span>Vibration</span></label>`;
-  guide.querySelector("input").checked = vibrationOn;
+    `<dl class="pad-guide-map">${rows.join("")}</dl>`;
+  const vibration = createToggle({ label: "Vibration", checked: vibrationOn, onChange: onVibrationChange });
+  vibration.root.classList.add("pad-vibration");
+  guide.append(vibration.root);
   return guide;
 }
 
@@ -70,9 +62,7 @@ function addKeySwaps() {
 
 export function createPadHud(game, { vibrationOn, showVibration, onVibrationChange }) {
   let active = false;
-  game.hud.mount(createHints(), "bottom");
-  const guide = game.hud.mount(createGuide(vibrationOn, showVibration), "help");
-  guide.querySelector("input").addEventListener("change", (event) => onVibrationChange(event.target.checked));
+  game.hud.mount(createGuide(vibrationOn, showVibration, onVibrationChange), "controls");
   addKeySwaps();
   return {
     setConnected: (connected) => document.body.classList.toggle(CONNECTED_CLASS, connected),

@@ -11,6 +11,12 @@ import {
   WORLD,
 } from "../../world/world.js";
 import { COTTAGE, SECRETS, CABLEWAY } from "../../world/secrets.js";
+import { Vector3 } from "../../../vendor/three/three.module.min.js";
+import { LIGHT_PRESETS } from "../light-presets.js";
+
+const HUT_OFFSET = { x: 16, z: -7 };
+const HUT_LIGHT = { height: 3, forward: 3.2 };
+const ARCH_LAMP = { across: 9, height: 6.6 };
 
 function seededRandom(seed = 42) {
   return () => {
@@ -19,7 +25,7 @@ function seededRandom(seed = 42) {
   };
 }
 
-export function buildScenery(batch, landmarks, isRoad, routes) {
+export function buildScenery(batch, landmarks, isRoad, routes, lightPool) {
   const random = seededRandom(83);
   const obstacles = [];
   const nearPath = (x, z) =>
@@ -193,25 +199,38 @@ export function buildScenery(batch, landmarks, isRoad, routes) {
     for (let i = 0; i < 3; i++)
       camp("cylinder", "#252b2c", x + side * 1.5, 0.22 + i * 0.42, z + 2, 0.7, 0.4, 0.7);
   }
-  const hut = batch.building(SPAWN.x + 16, SPAWN.z - 7);
+  const hutX = SPAWN.x + HUT_OFFSET.x,
+    hutZ = SPAWN.z + HUT_OFFSET.z;
+  const hut = batch.building(hutX, hutZ);
   hut("box", "#57696b", 0, 2, 0, 5.5, 3.8, 4.5);
   hut("cone", "#9ba79e", 0, 4.7, 0, 4, 2.2, 3.8, 0, Math.PI / 4);
   hut("box", "#252d32", 0, 1.5, 2.3, 2, 2.8, 0.1);
   hut("box", "#e2c68a", 0, 3.3, 2.4, 3, 0.3, 0.1, 0, 0, 0, "light");
+  lightPool.register({
+    ...LIGHT_PRESETS.hut,
+    position: new Vector3(hutX, terrainHeight(hutX, hutZ) + HUT_LIGHT.height, hutZ + HUT_LIGHT.forward),
+  });
   const summit = batch.building(SPAWN.x - 15, SPAWN.z - 7);
   summit("cylinder", "#bac2ae", 0, 4.5, 0, 0.12, 9, 0.12);
   summit("box", "#98c379", 1.6, 8, 0, 3.1, 1.6, 0.12);
   for (let i = 0; i < 4; i++)
     summit("rock", "#a5aa9d", -2, 0.5 + i * 0.65, 1, 1.3 - i * 0.22, 0.5, 1.1 - i * 0.19);
+  const finishSin = Math.sin(FINISH_LINE.heading),
+    finishCos = Math.cos(FINISH_LINE.heading);
+  const finishPoint = (x, y, z) =>
+    new Vector3(
+      FINISH_LINE.x + x * finishCos - z * finishSin,
+      FINISH_LINE.elevation + y,
+      FINISH_LINE.z + x * finishSin + z * finishCos,
+    );
   const finish = (shape, color, x, y, z, sx, sy, sz, kind = "solid") => {
-    const sin = Math.sin(FINISH_LINE.heading),
-      cos = Math.cos(FINISH_LINE.heading);
+    const point = finishPoint(x, y, z);
     batch.absolute(
       shape,
       color,
-      FINISH_LINE.x + x * cos - z * sin,
-      FINISH_LINE.elevation + y,
-      FINISH_LINE.z + x * sin + z * cos,
+      point.x,
+      point.y,
+      point.z,
       sx,
       sy,
       sz,
@@ -226,7 +245,11 @@ export function buildScenery(batch, landmarks, isRoad, routes) {
   for (let i = 0; i < 18; i++)
     finish("box", i % 2 ? "#303a3c" : "#e2dcc7", i - 8.5, 7.5, 0.17, 0.9, 1.1, 0.06);
   for (const side of [-1, 1]) {
-    finish("box", "#e5c07b", side * 9, 7.5, 0, 0.55, 1.5, 0.6, "light");
+    finish("box", "#e5c07b", side * ARCH_LAMP.across, 7.5, 0, 0.55, 1.5, 0.6, "light");
+    lightPool.register({
+      ...LIGHT_PRESETS.arch,
+      position: finishPoint(side * ARCH_LAMP.across, ARCH_LAMP.height, 0),
+    });
     finish("cylinder", "#9eaa9f", side * 12, 3, -4, 0.12, 6, 0.12);
     finish("box", side < 0 ? "#98c379" : "#dd735f", side * 12 + 1, 5.4, -4, 2, 1.3, 0.1);
     finish("box", "#303d42", side * 13, 0.5, 2, 1.8, 1, 1.8);

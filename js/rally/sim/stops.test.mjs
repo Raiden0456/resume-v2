@@ -136,3 +136,16 @@ test("reduced-motion preferences show a still close-up", () => {
   for (let i = 0; i < 300; i++) rig.update(focus, 1 / 60, { sight: sights[0], car, orbit: true, panelWidth: 478 }, true);
   assert.equal(rig.angle, angle); assert.equal(rig.mode, "orbit");
 });
+
+test("settle makes a fresh arrival readable at once, and only at a lookout", () => {
+  const stops = new RallyStops(sights);
+  const car = createCarState(sights[2].arrival);
+  stops.update(car, 0);
+  assert.equal(stops.ready, false);
+  stops.settle();
+  assert.equal(stops.open(), sights[2]);
+  const away = new RallyStops(sights);
+  away.update(createCarState(SPAWN), 0);
+  away.settle();
+  assert.equal(away.ready, false);
+});

@@ -1,6 +1,6 @@
 import { paintLook } from "./looks.js";
 
-export const CAPTION_BRAND = "RÉSUMÉ RALLY";
+export const CAPTION_BRAND = "Résumé Rally";
 export const CAPTION_STRIP_HEIGHT = 40;
 const CAPTION_PADDING = 22;
 const CAPTION_FONT_SIZE = 11;
@@ -9,7 +9,6 @@ const CAPTION_GAP = 12;
 const CAPTION_FONT = '"Fira Code", "Cascadia Code", "JetBrains Mono", monospace';
 const STRIP_COLOR = "#1d252ce8";
 const PAPER = "#e7e2d0";
-const RED = "#dd735f";
 const MUTED = "#a3b5ac";
 const FALLBACK_STAGE = "mountain";
 const DOWNLOAD_RELEASE_MS = 10000;
@@ -41,7 +40,7 @@ function paintCaption(context, caption, width, height, scale) {
   let x = CAPTION_PADDING * scale;
   for (const [text, color] of [
     [CAPTION_BRAND, PAPER],
-    ["/", RED],
+    ["·", MUTED],
     [caption.stage, PAPER],
   ]) {
     context.fillStyle = color;

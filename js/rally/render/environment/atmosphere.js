@@ -1,12 +1,16 @@
 import * as THREE from "../../../vendor/three/three.module.min.js";
 import { CAMPS, terrainHeight, roadAt } from "../../world/world.js";
 import { buildSecretScenes } from "./secret-scenes.js";
+import { LIGHT_PRESETS } from "../light-presets.js";
 
 const CREAM = "#e7dfc5",
   DARK = "#28343a",
   TIMBER = "#9b8061";
+const FESTOON_SAG = 1.2;
+const FESTOON_LIGHT_STOPS = [0.3, 0.7];
+const FESTOON_LIGHT_DROP = 0.6;
 
-export function createAtmosphere(scene, batch, landmarks) {
+export function createAtmosphere(scene, batch, landmarks, lightPool) {
   const animated = [],
     obstacles = [],
     parkedCars = [];
@@ -219,7 +223,7 @@ export function createAtmosphere(scene, batch, landmarks) {
     for (let i = 0; i <= 24; i++) {
       const progress = i / 24,
         sample = from.clone().lerp(to, progress);
-      sample.y -= Math.sin(Math.PI * progress) * 1.2;
+      sample.y -= Math.sin(Math.PI * progress) * FESTOON_SAG;
       samples.push(sample);
       if (i % 2)
         batch.absolute(
@@ -245,6 +249,11 @@ export function createAtmosphere(scene, batch, landmarks) {
     );
     for (const sample of [from, to])
       batch.absolute("cylinder", "#7c8a80", sample.x, sample.y - 3.5, sample.z, 0.1, 7, 0.1);
+    for (const progress of FESTOON_LIGHT_STOPS) {
+      const position = from.clone().lerp(to, progress);
+      position.y -= Math.sin(Math.PI * progress) * FESTOON_SAG + FESTOON_LIGHT_DROP;
+      lightPool.register({ ...LIGHT_PRESETS.festoon, position });
+    }
   }
   function stall(site, title, accent) {
     site.add("box", TIMBER, 0, 1.35, 0, 5.8, 2.6, 3.7);
@@ -278,6 +287,7 @@ export function createAtmosphere(scene, batch, landmarks) {
       );
     site.add("box", "#708b87", 1.5, 1.9, 0.9, 1, 1.1, 0.8);
     sign(site, title, 0, 4.85, 1.5, 6.2, accent);
+    lightPool.register({ ...LIGHT_PRESETS.stall, position: site.point(0, 3.4, 2.6) });
     steam(site, -1.5, 5.1, -0.8);
     solid(site, 3.4, 4.5);
   }
@@ -578,6 +588,7 @@ export function createAtmosphere(scene, batch, landmarks) {
     beacon,
     steam,
     rotor,
+    lightPool,
     palette: { TIMBER, DARK },
   });
 

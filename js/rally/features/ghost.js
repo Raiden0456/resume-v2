@@ -1,5 +1,5 @@
 import { formatTime } from "../sim/timing.js";
-import { createBoard, createTargetChip } from "./ghost/hud.js";
+import { createBoard } from "./ghost/hud.js";
 import { MEDALS, medalIndexFor } from "./ghost/medals.js";
 import { createRecorder, sampleTrack } from "./ghost/recording.js";
 import { addResult, isBest, loadRecords, saveRecords } from "./ghost/records.js";
@@ -13,8 +13,6 @@ const OVERLAP_NEAR = 2.5;
 const OVERLAP_FAR = 9;
 const FADE_SECONDS = 0.8;
 const TOGGLE_KEY = "KeyG";
-const CHIP_HIDDEN = -1;
-const CHIP_FINISHED_BASE = 10;
 const NO_MEDAL = { id: "none", label: "NO MEDAL" };
 
 const clamp01 = (value) => Math.max(0, Math.min(1, value));
@@ -25,10 +23,8 @@ export default async function (game) {
   const recorder = createRecorder();
   const ghostCar = createGhostCar(game.three);
   const ghostPose = { x: 0, y: 0, z: 0, heading: 0, pitch: 0, roll: 0 };
-  const chip = createTargetChip();
   const board = createBoard(setGhostShown);
-  let reading = false,
-    chipState = CHIP_HIDDEN;
+  let reading = false;
 
   function setGhostShown(shown) {
     if (records.hidden === !shown) return;
@@ -57,28 +53,6 @@ export default async function (game) {
           ? `NO. ${place + 1} ON YOUR BOARD`
           : `BEST IS ${formatTime(records.board[0].time)}`;
     parts.push(`${medal.label}${medal === NO_MEDAL ? "" : " MEDAL"}`, standing);
-  }
-
-  function chipStateNow() {
-    if (timing.status === "finished") return CHIP_FINISHED_BASE + medalIndexFor(timing.elapsed);
-    if (timing.status === "running") return medalIndexFor(timing.elapsed);
-    return timing.status === "ready" ? 0 : CHIP_HIDDEN;
-  }
-
-  function renderChip(state) {
-    if (state === CHIP_HIDDEN) return chip.hide();
-    const finished = state >= CHIP_FINISHED_BASE;
-    const medal = MEDALS[finished ? state - CHIP_FINISHED_BASE : state] || NO_MEDAL;
-    if (finished) chip.show(medal.id, "THIS DESCENT", medal === NO_MEDAL ? medal.label : `${medal.label} MEDAL`);
-    else if (medal === NO_MEDAL) chip.show(medal.id, "MEDALS", "ALL GONE");
-    else chip.show(medal.id, `${medal.label} UNDER`, formatTime(medal.time));
-  }
-
-  function updateChip() {
-    const state = chipStateNow();
-    if (state === chipState) return;
-    chipState = state;
-    renderChip(state);
   }
 
   function updateGhostCar(frame) {
@@ -118,7 +92,6 @@ export default async function (game) {
 
   board.render(records.board);
   board.setGhostShown(!records.hidden);
-  game.hud.mount(chip.root, "overlay");
   game.hud.mount(board.root, "help");
 
   graphics.scene.add(ghostCar);
@@ -136,7 +109,6 @@ export default async function (game) {
     update(dt, frame) {
       if (recorder.active && timing.status === "running") recorder.record(timing.elapsed, pose);
       updateGhostCar(frame);
-      updateChip();
     },
   };
 }

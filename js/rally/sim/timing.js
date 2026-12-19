@@ -1,6 +1,6 @@
 import { SPAWN, START_LINE, FINISH_LINE } from "../world/world.js";
 
-const RUN_KEY = "resume-rally-run-v2";
+const RUN_KEY = "resume-rally-run-v3";
 
 function lineCoordinates(car, line) {
   const dx = car.x - line.x,

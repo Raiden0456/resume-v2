@@ -13,10 +13,11 @@ import {
   Vector3,
 } from "../../vendor/three/three.module.min.js";
 import { makeGlow } from "./glow.js";
+import { LIGHT_PRESETS } from "./light-presets.js";
 
 const FLASH = { color: "#ffad65", radius: 18, opacity: 0.7, fadeShare: 0.5 };
 
-export function createCrashEffect(scene) {
+export function createCrashEffect(scene, lightPool) {
   const group = new Group();
   group.visible = false;
   scene.add(group);
@@ -35,13 +36,19 @@ export function createCrashEffect(scene) {
     return { mesh, velocity: new Vector3(), smoke: i < 16 };
   });
   let age = 0,
-    still = false;
+    still = false,
+    flashLight = null;
+  const releaseFlashLight = () => {
+    flashLight?.remove();
+    flashLight = null;
+  };
   return {
     explode(car, reducedMotion) {
       age = 0;
       still = reducedMotion;
       group.position.set(car.x, car.y + 1, car.z);
       group.visible = true;
+      flashLight ??= lightPool.register({ ...LIGHT_PRESETS.explosion, position: group.position });
       for (const particle of particles) {
         const angle = Math.random() * Math.PI * 2,
           speed = particle.smoke ? 4 + Math.random() * 5 : 10 + Math.random() * 7;
@@ -64,17 +71,23 @@ export function createCrashEffect(scene) {
       core.visible = !still && lifeProgress < 0.45;
       core.scale.setScalar(1 + lifeProgress * 9);
       core.material.opacity = Math.max(0, 1 - lifeProgress / 0.45);
-      flash.material.opacity = still ? 0 : FLASH.opacity * Math.max(0, 1 - lifeProgress / FLASH.fadeShare);
+      const flashLevel = still ? 0 : Math.max(0, 1 - lifeProgress / FLASH.fadeShare);
+      flash.material.opacity = FLASH.opacity * flashLevel;
+      flashLight.intensity = LIGHT_PRESETS.explosion.intensity * flashLevel;
       for (const particle of particles) {
         particle.mesh.position.copy(particle.velocity).multiplyScalar(motion);
         particle.mesh.position.y -= (particle.smoke ? -1 : 9) * motion * motion;
         particle.mesh.scale.setScalar(particle.smoke ? 0.6 + motion * 2.5 : 0.18 * (1 - lifeProgress));
       }
-      if (lifeProgress === 1) group.visible = false;
+      if (lifeProgress === 1) {
+        group.visible = false;
+        releaseFlashLight();
+      }
     },
     clear() {
       group.visible = false;
       flash.material.opacity = 0;
+      releaseFlashLight();
     },
   };
 }
