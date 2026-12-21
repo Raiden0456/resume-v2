@@ -8,45 +8,119 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="description" content="Take the scenic route through Vrezh Babakekhian's work. A tiny nighttime rally adventure through nine projects and places." />
-    <title>Résumé Rally — Vrezh Babakekhian</title>
+    <title>Résumé Rally · Vrezh Babakekhian</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vrezh Babakekhian" />
+    <meta property="og:title" content="Résumé Rally · Vrezh Babakekhian" />
+    <meta property="og:description" content="Drive down a mountain at night past nine projects from Vrezh Babakekhian's résumé. Read each one at its lookout, or race the clock for a medal." />
+    <meta property="og:url" content="https://raiden0456.dev/rally.html" />
+    <meta property="og:image" content="https://raiden0456.dev/assets/rally-og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A low-poly night road winding down a mountain, with the title Résumé Rally." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Résumé Rally · Vrezh Babakekhian" />
+    <meta name="twitter:description" content="Drive down a mountain at night past nine projects from Vrezh Babakekhian's résumé. Read each one at its lookout, or race the clock for a medal." />
+    <meta name="twitter:image" content="https://raiden0456.dev/assets/rally-og.png" />
+    <meta name="twitter:image:alt" content="A low-poly night road winding down a mountain, with the title Résumé Rally." />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/variables.css" />
-    <link rel="stylesheet" href="css/rally.css?v=20261028-resume" />
+    <link rel="stylesheet" href="css/rally.css?v=20261218-lights" />
+    <link rel="stylesheet" href="css/rally/project-panel.css?v=20261218-lights" />
     <script type="importmap">
       {
         "imports": {
-          "./js/rally/performance.js": "./js/rally/performance.js?v=20261028-resume",
-          "./js/rally/batching.js": "./js/rally/batching.js?v=20261028-resume",
-          "./js/rally/main.js": "./js/rally/main.js?v=20261028-resume",
-          "./js/rally/world.js": "./js/rally/world.js?v=20261028-resume",
-          "./js/rally/scene.js": "./js/rally/scene.js?v=20261028-resume",
-          "./js/rally/terrain.js": "./js/rally/terrain.js?v=20261028-resume",
-          "./js/rally/water.js": "./js/rally/water.js?v=20261028-resume",
-          "./js/rally/physics.js": "./js/rally/physics.js?v=20261028-resume",
-          "./js/rally/camera.js": "./js/rally/camera.js?v=20261028-resume",
-          "./js/rally/input.js": "./js/rally/input.js?v=20261028-resume",
-          "./js/rally/audio.js": "./js/rally/audio.js?v=20261028-resume",
-          "./js/rally/stops.js": "./js/rally/stops.js?v=20261028-resume",
-          "./js/rally/timing.js": "./js/rally/timing.js?v=20261028-resume",
-          "./js/rally/recovery.js": "./js/rally/recovery.js?v=20261028-resume",
-          "./js/rally/effects.js": "./js/rally/effects.js?v=20261028-resume",
-          "./js/rally/atmosphere.js": "./js/rally/atmosphere.js?v=20261028-resume",
-          "./js/rally/fullscreen.js": "./js/rally/fullscreen.js?v=20261028-resume",
-          "./js/rally/secrets.js": "./js/rally/secrets.js?v=20261028-resume",
-          "./js/rally/secret-scenes.js": "./js/rally/secret-scenes.js?v=20261028-resume",
-          "./js/rally/rest.js": "./js/rally/rest.js?v=20261028-resume",
-          "./js/rally/landmarks.js": "./js/rally/landmarks.js?v=20261028-resume",
-          "./js/rally/scenery.js": "./js/rally/scenery.js?v=20261028-resume"
+          "./js/rally/app.js": "./js/rally/app.js?v=20261218-lights",
+          "./js/rally/audio/audio.js": "./js/rally/audio/audio.js?v=20261218-lights",
+          "./js/rally/core/bench.js": "./js/rally/core/bench.js?v=20261218-lights",
+          "./js/rally/core/events.js": "./js/rally/core/events.js?v=20261218-lights",
+          "./js/rally/core/frame-loop.js": "./js/rally/core/frame-loop.js?v=20261218-lights",
+          "./js/rally/core/graphics-profiles.js": "./js/rally/core/graphics-profiles.js?v=20261218-lights",
+          "./js/rally/features/gamepad.js": "./js/rally/features/gamepad.js?v=20261218-lights",
+          "./js/rally/features/gamepad/hud.js": "./js/rally/features/gamepad/hud.js?v=20261218-lights",
+          "./js/rally/features/gamepad/mapping.js": "./js/rally/features/gamepad/mapping.js?v=20261218-lights",
+          "./js/rally/features/gamepad/rumble.js": "./js/rally/features/gamepad/rumble.js?v=20261218-lights",
+          "./js/rally/features/ghost.js": "./js/rally/features/ghost.js?v=20261218-lights",
+          "./js/rally/features/ghost/hud.js": "./js/rally/features/ghost/hud.js?v=20261218-lights",
+          "./js/rally/features/ghost/medals.js": "./js/rally/features/ghost/medals.js?v=20261218-lights",
+          "./js/rally/features/ghost/recording.js": "./js/rally/features/ghost/recording.js?v=20261218-lights",
+          "./js/rally/features/ghost/records.js": "./js/rally/features/ghost/records.js?v=20261218-lights",
+          "./js/rally/features/ghost/silhouette.js": "./js/rally/features/ghost/silhouette.js?v=20261218-lights",
+          "./js/rally/features/hints.js": "./js/rally/features/hints.js?v=20261218-lights",
+          "./js/rally/features/index.js": "./js/rally/features/index.js?v=20261218-lights",
+          "./js/rally/features/opener.js": "./js/rally/features/opener.js?v=20261218-lights",
+          "./js/rally/features/photo.js": "./js/rally/features/photo.js?v=20261218-lights",
+          "./js/rally/features/photo/capture.js": "./js/rally/features/photo/capture.js?v=20261218-lights",
+          "./js/rally/features/photo/gestures.js": "./js/rally/features/photo/gestures.js?v=20261218-lights",
+          "./js/rally/features/photo/looks.js": "./js/rally/features/photo/looks.js?v=20261218-lights",
+          "./js/rally/features/photo/orbit.js": "./js/rally/features/photo/orbit.js?v=20261218-lights",
+          "./js/rally/features/photo/panel.js": "./js/rally/features/photo/panel.js?v=20261218-lights",
+          "./js/rally/features/receipt.js": "./js/rally/features/receipt.js?v=20261218-lights",
+          "./js/rally/features/receipt/hints.js": "./js/rally/features/receipt/hints.js?v=20261218-lights",
+          "./js/rally/features/receipt/panel.js": "./js/rally/features/receipt/panel.js?v=20261218-lights",
+          "./js/rally/features/receipt/share.js": "./js/rally/features/receipt/share.js?v=20261218-lights",
+          "./js/rally/features/receipt/standings.js": "./js/rally/features/receipt/standings.js?v=20261218-lights",
+          "./js/rally/features/receipt/summary.js": "./js/rally/features/receipt/summary.js?v=20261218-lights",
+          "./js/rally/features/stamps.js": "./js/rally/features/stamps.js?v=20261218-lights",
+          "./js/rally/features/stamps/hooks.js": "./js/rally/features/stamps/hooks.js?v=20261218-lights",
+          "./js/rally/features/stamps/store.js": "./js/rally/features/stamps/store.js?v=20261218-lights",
+          "./js/rally/features/stamps/tick.js": "./js/rally/features/stamps/tick.js?v=20261218-lights",
+          "./js/rally/features/tour.js": "./js/rally/features/tour.js?v=20261218-lights",
+          "./js/rally/features/tour/hud.js": "./js/rally/features/tour/hud.js?v=20261218-lights",
+          "./js/rally/features/tour/planner.js": "./js/rally/features/tour/planner.js?v=20261218-lights",
+          "./js/rally/features/tour/watchdog.js": "./js/rally/features/tour/watchdog.js?v=20261218-lights",
+          "./js/rally/features/weather.js": "./js/rally/features/weather.js?v=20261218-lights",
+          "./js/rally/features/weather/particles.js": "./js/rally/features/weather/particles.js?v=20261218-lights",
+          "./js/rally/features/weather/zones.js": "./js/rally/features/weather/zones.js?v=20261218-lights",
+          "./js/rally/input/fullscreen.js": "./js/rally/input/fullscreen.js?v=20261218-lights",
+          "./js/rally/input/input.js": "./js/rally/input/input.js?v=20261218-lights",
+          "./js/rally/render/batching.js": "./js/rally/render/batching.js?v=20261218-lights",
+          "./js/rally/render/camera.js": "./js/rally/render/camera.js?v=20261218-lights",
+          "./js/rally/render/car-model.js": "./js/rally/render/car-model.js?v=20261218-lights",
+          "./js/rally/render/effects.js": "./js/rally/render/effects.js?v=20261218-lights",
+          "./js/rally/render/environment/atmosphere.js": "./js/rally/render/environment/atmosphere.js?v=20261218-lights",
+          "./js/rally/render/environment/landmarks.js": "./js/rally/render/environment/landmarks.js?v=20261218-lights",
+          "./js/rally/render/environment/scenery.js": "./js/rally/render/environment/scenery.js?v=20261218-lights",
+          "./js/rally/render/environment/secret-scenes.js": "./js/rally/render/environment/secret-scenes.js?v=20261218-lights",
+          "./js/rally/render/environment/terrain.js": "./js/rally/render/environment/terrain.js?v=20261218-lights",
+          "./js/rally/render/environment/water.js": "./js/rally/render/environment/water.js?v=20261218-lights",
+          "./js/rally/render/glow.js": "./js/rally/render/glow.js?v=20261218-lights",
+          "./js/rally/render/light-pool.js": "./js/rally/render/light-pool.js?v=20261218-lights",
+          "./js/rally/render/light-presets.js": "./js/rally/render/light-presets.js?v=20261218-lights",
+          "./js/rally/render/moon-shadow.js": "./js/rally/render/moon-shadow.js?v=20261218-lights",
+          "./js/rally/render/palette.js": "./js/rally/render/palette.js?v=20261218-lights",
+          "./js/rally/render/resolution-governor.js": "./js/rally/render/resolution-governor.js?v=20261218-lights",
+          "./js/rally/render/scene.js": "./js/rally/render/scene.js?v=20261218-lights",
+          "./js/rally/render/trails.js": "./js/rally/render/trails.js?v=20261218-lights",
+          "./js/rally/sim/autopilot.js": "./js/rally/sim/autopilot.js?v=20261218-lights",
+          "./js/rally/sim/physics.js": "./js/rally/sim/physics.js?v=20261218-lights",
+          "./js/rally/sim/recovery.js": "./js/rally/sim/recovery.js?v=20261218-lights",
+          "./js/rally/sim/rest.js": "./js/rally/sim/rest.js?v=20261218-lights",
+          "./js/rally/sim/stops.js": "./js/rally/sim/stops.js?v=20261218-lights",
+          "./js/rally/sim/timing.js": "./js/rally/sim/timing.js?v=20261218-lights",
+          "./js/rally/ui/announce-queue.js": "./js/rally/ui/announce-queue.js?v=20261218-lights",
+          "./js/rally/ui/announcer.js": "./js/rally/ui/announcer.js?v=20261218-lights",
+          "./js/rally/ui/dom.js": "./js/rally/ui/dom.js?v=20261218-lights",
+          "./js/rally/ui/hud.js": "./js/rally/ui/hud.js?v=20261218-lights",
+          "./js/rally/ui/intro.js": "./js/rally/ui/intro.js?v=20261218-lights",
+          "./js/rally/ui/labels.js": "./js/rally/ui/labels.js?v=20261218-lights",
+          "./js/rally/ui/lookout-card.js": "./js/rally/ui/lookout-card.js?v=20261218-lights",
+          "./js/rally/ui/mode-row.js": "./js/rally/ui/mode-row.js?v=20261218-lights",
+          "./js/rally/ui/project-panel.js": "./js/rally/ui/project-panel.js?v=20261218-lights",
+          "./js/rally/ui/sheet.js": "./js/rally/ui/sheet.js?v=20261218-lights",
+          "./js/rally/ui/toggle.js": "./js/rally/ui/toggle.js?v=20261218-lights",
+          "./js/rally/world/secrets.js": "./js/rally/world/secrets.js?v=20261218-lights",
+          "./js/rally/world/world.js": "./js/rally/world/world.js?v=20261218-lights"
         }
       }
     </script>
   </head>
   <body class="rally-page is-loading">
     <main id="rally" aria-label="Résumé Rally driving game">
-      <canvas id="rally-scene" tabindex="0" aria-label="Drive with arrow keys or WASD. Space to drift, E to read a nearby project, M to choose any project, R to restart at your checkpoint, Escape to pause."></canvas>
+      <canvas id="rally-scene" tabindex="0" aria-label="Drive with arrow keys or WASD. Space to slide, E to read a nearby project, R to restart at your checkpoint, Escape for projects and settings."></canvas>
       <div class="vignette" aria-hidden="true"></div>
       <div id="world-labels" aria-hidden="true"></div>
       <div id="touch-surface" aria-hidden="true">
@@ -58,112 +132,163 @@
       </div>
 
       <header class="rally-header">
-        <a class="rally-brand" href="index.html" aria-label="Back to Vrezh's resume">
-          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span><strong>RÉSUMÉ RALLY<span class="brand-dot">.</span></strong><small>Vrezh Babakekhian / after hours</small></span>
-        </a>
-        <div class="stage-tag"><span class="status-dot"></span> <span id="stage-name">SUMMIT LEDGE</span> <span class="stage-divider">/</span> NOW → 2022</div>
-        <nav class="rally-actions" aria-label="Game controls">
-          <section id="race-panel" class="race-panel" aria-label="Timed descent">
-            <div class="race-heading"><span id="race-status">READY / CROSS THE START LINE</span><button id="summit-button" title="Return to the start circle before Rowte.io">New run ↥</button></div>
-            <div id="race-time" class="race-time" role="timer" aria-label="Descent time" aria-live="off">0:00.00</div>
-            <div class="race-split"><span id="race-split-label">PREVIOUS DESCENT</span><strong id="race-delta">—</strong></div>
-            <p id="race-next">Start in the circle before Rowte.io.</p>
+        <a class="rally-brand panel" id="rally-brand" href="index.html" aria-label="Résumé Rally, back to Vrezh's résumé"><strong>Résumé Rally</strong><small>Vrezh Babakekhian, off the clock</small></a>
+        <a class="hud-link back-link" id="back-link" href="index.html">‹ Résumé</a>
+        <nav class="rally-actions" id="rally-actions" aria-label="Game controls">
+          <section id="race-panel" class="timer-cluster panel" aria-label="Timed descent" hidden>
+            <div class="timer-head"><span id="race-label" class="label label-yellow">Descent</span><span id="race-best" class="timer-best"></span></div>
+            <div id="race-time" class="timer-time" role="timer" aria-label="Descent time" aria-live="off">0:00.00</div>
+            <div id="race-split" class="timer-split"><small id="race-split-label"></small><strong id="race-delta" class="timer-delta"></strong></div>
+            <div id="race-pace" class="timer-pace"></div>
           </section>
-          <button id="travel-button" class="hud-button travel-button" aria-haspopup="dialog" aria-controls="travel-dialog" title="Jump to any project (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2V5Zm6-2v15m6-12v15"/></svg><span>Projects</span><kbd>M</kbd></button>
-          <button id="sound-button" class="hud-button" aria-pressed="false" title="Toggle engine, gravel and impact sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 6 8H3v8h3l5 4V4Z"/><path class="sound-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-slash" d="m16 9 5 6m0-6-5 6"/></svg><span>Sound off</span></button>
-          <button id="map-toggle" class="hud-button map-toggle" aria-pressed="false" aria-controls="minimap-panel" aria-label="Show or hide the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2V5Zm6-2v15m6-12v15"/></svg></button>
-          <button id="help-button" class="hud-button" aria-label="Pause and view driving controls"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4m0 3v.1"/></svg></button>
-          <a class="back-link" href="index.html"><span aria-hidden="true">↗</span> Résumé</a>
+          <button id="travel-button" class="hud-button projects-button" aria-haspopup="dialog" aria-controls="sheet" title="Projects, controls and settings (Escape)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2V5Zm6-2v15m6-12v15"/></svg><span>Projects</span><kbd>esc</kbd></button>
+          <button id="sound-button" class="hud-button" aria-pressed="false" aria-label="Sound" title="Toggle engine, gravel and impact sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 6 8H3v8h3l5 4V4Z"/><path class="sound-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-slash" d="m16 9 5 6m0-6-5 6"/></svg></button>
+          <span id="clock-paused" class="clock-paused" hidden><span>clock paused</span><b id="clock-paused-time"></b></span>
+          <a class="hud-link resume-link" href="index.html">Résumé <span aria-hidden="true">↗</span></a>
+          <button id="menu-button" class="hud-button menu-button" aria-haspopup="dialog" aria-controls="sheet" aria-label="Projects, controls and settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         </nav>
       </header>
 
-      <section class="intro-panel" id="intro" aria-labelledby="intro-title" hidden>
-        <div class="eyebrow"><span></span> A SMALL SIDE QUEST</div>
-        <h1 id="intro-title">A few years.<br /><em>Quite a ride.</em></h1>
-        <p id="intro-description">Start with my latest work at the summit.<br />Take the long way down to where it began.</p>
-        <div class="intro-route"><span id="intro-count">09</span> lookouts <i>·</i> one mountain descent</div>
-        <button class="primary-button" id="start-button">Let’s drive <span aria-hidden="true">↘</span></button>
-        <div class="intro-links"><button id="intro-travel-button" class="text-button intro-travel" aria-haspopup="dialog" aria-controls="travel-dialog">Or jump to a project ↗</button><button id="intro-help-button" class="text-button intro-travel" aria-haspopup="dialog" aria-controls="help-dialog">Controls &amp; graphics ↗</button></div>
-        <small class="intro-footnote">Find a story. Stop for the view. Leave a few skid marks.</small>
+      <div id="stamp" class="stamp panel" aria-hidden="true" hidden></div>
+
+      <section class="intro-card panel" id="intro" aria-labelledby="intro-title" hidden>
+        <div class="label label-magenta">Side project · Three.js · runs in the browser</div>
+        <h1 id="intro-title">A few years.<br /><span>Quite a ride.</span></h1>
+        <p id="intro-description">Nine projects on one mountain road. The latest is at the summit, the first job is in the valley. Stop at a lookout to read one.</p>
+        <div class="intro-facts" id="intro-facts"></div>
+        <div class="intro-cta">
+          <button class="btn-primary" id="start-button"><span id="start-label">Start the descent</span><kbd>Enter</kbd></button>
+          <div class="intro-paths">
+            <button class="text-link" id="intro-tour-button" type="button" hidden>Take the tour → <span>the car drives, you read, 3 min</span></button>
+            <button class="text-link" id="intro-travel-button" type="button" aria-haspopup="dialog" aria-controls="sheet">Read all nine as a list → <span>no driving</span></button>
+          </div>
+        </div>
+        <div class="intro-keys"><span><kbd>↑</kbd><kbd>↓</kbd> drive</span><span><kbd>←</kbd><kbd>→</kbd> steer</span><span><kbd>space</kbd> slide</span><span><kbd>E</kbd> read</span><span><kbd>esc</kbd> pause</span></div>
+        <p class="intro-last-run" id="intro-last-run" hidden></p>
       </section>
 
-      <section class="nearby-card" id="nearby-card" aria-labelledby="nearby-name" hidden>
-        <div class="nearby-top"><span class="eyebrow" id="nearby-label"></span><span class="visited-badge">CHECKPOINT ✓</span></div>
+      <section class="nearby-card panel" id="nearby-card" aria-labelledby="nearby-name" hidden>
+        <span class="label label-magenta" id="nearby-label"></span>
         <h2 id="nearby-name"></h2>
+        <p class="nearby-company" id="nearby-company"></p>
         <p id="nearby-description"></p>
         <div id="nearby-stack" class="project-stack"></div>
-        <p id="stop-hint" class="stop-hint">Brake to a stop to explore.</p>
-        <button id="details-button" class="text-button" aria-controls="project-panel" aria-expanded="false" hidden disabled>Explore this project <span><kbd>E</kbd> ↗</span></button>
+        <p class="stop-hint">Parked. Ready to read.</p>
+        <button id="details-button" class="btn-primary nearby-read" aria-controls="project-panel" aria-expanded="false">Read this project <kbd>E</kbd></button>
       </section>
 
-      <footer class="rally-footer">
-        <section class="discovery-panel" aria-label="Discovery progress">
-          <div class="eyebrow">THE FIELD NOTES</div>
-          <div class="discovery-count"><strong id="visit-count">00 <span>/ 09</span></strong><span id="visit-caption">places discovered</span></div>
-          <div class="discovery-slots" id="discovery-slots" aria-hidden="true"></div>
-          <p id="next-stop">Start at the summit. Follow the descent.</p>
-          <p id="secret-count" class="secret-count">SECRETS 00 / 14</p>
-          <button id="checkpoint-button" class="checkpoint-button" title="Restart from your checkpoint"><span aria-hidden="true">↺</span><span id="checkpoint-name">Summit start</span><kbd>R</kbd></button>
-        </section>
-        <div class="driving-hints" aria-label="Driving controls">
-          <div class="desktop-hints"><span><kbd>↑</kbd><kbd>↓</kbd> accelerate / brake</span><span><kbd>←</kbd><kbd>→</kbd> steer</span><span><kbd>space</kbd> let it slide</span><span><kbd>R</kbd> checkpoint</span></div>
-          <div class="mobile-hints"><span>LEFT THUMB <b>◀ ▶ steer</b></span><span>RIGHT THUMB <b>gas · brake / reverse · handbrake up top</b></span></div>
-          <div class="speed-line"><span id="speed">0</span><small>KM/H</small><i></i><span id="surface">GRAVEL</span><span class="drift-status" id="drift-status">SLIDING</span></div>
-        </div>
-        <section id="minimap-panel" class="minimap-panel" aria-label="Map of projects and current car position">
-          <button id="map-button" class="minimap-heading" aria-label="Choose any project on the mountain" aria-haspopup="dialog" aria-controls="travel-dialog"><span>THE DESCENT</span><span>JUMP TO ↗</span></button>
-          <svg id="minimap" viewBox="-420 -490 840 980" role="group" aria-label="A varied downhill course from the latest work at the summit to the earliest work in the valley"><path class="map-mountain" d="M-115-440-264-359-321-240-226-145-311 121-327 272-200 375 239 437 314 303 242 136 359-89 326-252 184-340 23-294Z"/><g id="map-river"></g><g id="map-routes"></g><g id="map-sights"></g><g id="map-car"><circle r="6" fill="#dd735f" opacity=".16"/><path d="M0-3.5 2.5 3 0 1.6-2.5 3Z" fill="#f0e9ce"/></g></svg>
-          <div class="altitude-line"><span>ALT <strong id="altitude">0 m</strong></span><span>300 m ↓ 0 m</span></div>
-          <div class="ascent-meter" id="ascent-meter" aria-hidden="true"><span></span></div>
-          <div class="minimap-caption"><span class="map-you"></span> YOU <span class="map-sight"></span> A STORY TO FIND</div>
-        </section>
+      <div id="lookout-pointer" class="lookout-pointer panel" aria-hidden="true" hidden><svg id="pointer-arrow" class="pointer-arrow" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg><i class="sight-dot"></i><b id="pointer-name"></b><span id="pointer-distance" class="pointer-distance"></span></div>
+
+      <footer id="status-line" class="status-line panel" aria-label="Run status" data-state="idle">
+        <div class="status-seg"><i class="status-dot" aria-hidden="true"></i><span id="status-state" class="status-state">free roam</span><span id="status-count" class="status-count">00/09</span></div>
+        <span class="status-divider" aria-hidden="true"></span>
+        <div class="status-seg status-strip" aria-hidden="true"><span class="status-end">300 m</span><svg id="progress-strip" class="progress-strip" viewBox="-6 0 272 18"><line class="strip-track" x1="0" y1="9" x2="260" y2="9"/><line id="strip-fill" class="strip-fill" x1="0" y1="9" x2="0" y2="9"/><g id="strip-dots"></g><path id="strip-car" class="strip-car" d="M0 2l4 7-4 7-4-7z"/></svg><span class="status-end">0 m</span></div>
+        <span class="status-divider" aria-hidden="true"></span>
+        <div class="status-seg"><span id="speed" class="speed">0</span><span class="status-unit">km/h</span></div>
       </footer>
+      <div id="hud-bottom-slot" class="hud-bottom-slot"></div>
       <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
-      <div id="toast" class="toast" aria-hidden="true" hidden></div>
       <p id="secret-line" class="secret-line" hidden></p>
 
-      <div class="loading-panel" id="loading" role="status"><span class="loading-wheel" aria-hidden="true"></span><p>Warming up the engine<span>…</span></p></div>
-      <section class="error-panel" id="error-panel" hidden><div class="eyebrow">A QUICK PIT STOP</div><h1>The engine didn’t start.</h1><p id="error-message">This browser couldn’t load the 3D scene. Try reloading or use a browser with WebGL 2 enabled.</p><button class="primary-button" id="retry-button">Try again ↻</button><a href="index.html">Back to the résumé ↗</a></section>
+      <div class="loading-panel grid-surface" id="loading" role="status">
+        <div class="loading-card panel">
+          <strong class="wordmark">Résumé Rally</strong>
+          <div class="label label-magenta">Loading the mountain</div>
+          <ul class="check-list"><li>Nine projects from the résumé</li><li>Eight stages, 300 m of road</li><li>Shaders compiled before you drive</li></ul>
+          <p class="loading-tip">Tip: stop at a coloured lookout to read the project.</p>
+          <a href="index.html">Read the résumé instead ↗</a>
+        </div>
+      </div>
+      <section class="error-panel grid-surface" id="error-panel" hidden><div class="loading-card panel"><div class="label label-magenta">A quick pit stop</div><h1>The engine didn't start.</h1><p id="error-message">This browser couldn't load the 3D scene. Try reloading or use a browser with WebGL 2 enabled.</p><button class="btn-primary" id="retry-button">Try again</button><a href="index.html">Read the résumé instead ↗</a></div></section>
 
-      <section id="rotate-notice" class="rotate-notice" aria-labelledby="rotate-title">
+      <section id="rotate-notice" class="rotate-notice grid-surface" aria-labelledby="rotate-title">
         <div class="rotate-phone" aria-hidden="true">↻</div>
-        <div class="eyebrow">A LITTLE MORE ROOM TO DRIFT</div>
-        <h2 id="rotate-title">Turn your phone<br />sideways.</h2>
-        <p>Two thumbs. An open road.<br />Your left thumb steers; your right drives.</p>
-        <a href="index.html">Back to the résumé ↗</a>
+        <div class="label label-magenta">A little more room to drive</div>
+        <h2 id="rotate-title">Turn your phone sideways.</h2>
+        <p>Left thumb steers, right thumb drives.</p>
+        <a href="index.html">Read the résumé instead ↗</a>
       </section>
       <noscript><div class="no-script"><p>Résumé Rally needs JavaScript to start the engine.</p><a href="index.html">Read the résumé instead ↗</a></div></noscript>
     </main>
 
-    <aside id="project-panel" class="project-panel" aria-labelledby="project-title" hidden>
-      <div class="project-toolbar">
-        <span class="eyebrow">AT THE LOOKOUT</span>
-        <button id="expand-project" class="text-button" aria-expanded="false" aria-controls="project-scroll">Wider view ↔</button>
-        <button id="close-project" class="panel-close" aria-label="Close project and return to driving">×</button>
-      </div>
+    <aside id="project-panel" class="project-panel panel" aria-labelledby="project-name" hidden>
+      <header class="project-head">
+        <p class="project-where"><span id="project-number" class="project-number"></span><span class="label label-magenta"><span id="project-place"></span><span id="project-altitude" class="project-altitude"></span></span></p>
+        <ol id="project-pips" class="project-pips" aria-hidden="true"></ol>
+        <button id="close-project" class="hud-button project-close" aria-label="Close project and return to driving"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </header>
       <div id="project-scroll" class="project-scroll" tabindex="0" aria-label="Project details">
-        <div class="eyebrow" id="project-eyebrow"></div>
         <h2 id="project-title" tabindex="-1"></h2>
-        <p class="project-meta" id="project-meta"></p>
-        <p id="project-description"></p>
+        <p id="project-company" class="project-company"></p>
+        <p class="project-meta"><b id="project-period"></b><span id="project-terms"></span></p>
+        <blockquote class="project-quote"><b id="project-name"></b> · <span id="project-description"></span></blockquote>
+        <a id="project-link" class="text-link project-link" target="_blank" rel="noopener noreferrer"></a>
         <div id="project-stack" class="project-stack"></div>
         <div id="project-sections"></div>
-        <a id="project-link" class="project-website" target="_blank" rel="noopener noreferrer">Visit website ↗</a>
       </div>
-      <div class="project-panel-footer">
-        <div class="project-view-controls"><span>CHECKPOINT SAVED ✓</span><button id="orbit-button" class="text-button" aria-pressed="false">Pause camera Ⅱ</button></div>
-        <button id="resume-driving" class="primary-button">Back to the road <span>↗</span></button>
-        <small>E / ESC TO CLOSE · R TO RESTART HERE</small>
+      <div class="project-side">
+        <p id="project-note" class="project-note"></p>
+        <div id="project-side-stack" class="project-stack"></div>
       </div>
+      <footer class="project-foot">
+        <nav class="project-nav" aria-label="Other projects">
+          <button id="project-prev" class="btn-ghost project-step" aria-keyshortcuts="ArrowLeft"></button>
+          <button id="project-next" class="btn-ghost project-step" aria-keyshortcuts="ArrowRight"></button>
+        </nav>
+        <button id="resume-driving" class="btn-primary">Back to the road <kbd>esc</kbd></button>
+      </footer>
     </aside>
-    <dialog id="travel-dialog" class="rally-dialog travel-dialog" aria-labelledby="travel-title">
-      <div class="dialog-inner"><button class="dialog-close" aria-label="Close project destinations" data-close="travel-dialog">×</button><div class="eyebrow">TAKE YOUR OWN ROUTE / NOW → 2022</div><h2 id="travel-title">Pick a place.</h2><p>Jump straight to any project, then keep driving downhill.<br />Jumping ends the timed run. Use New run to return to the start circle.</p><ol id="travel-list" class="travel-list" aria-label="Project destinations, newest first"></ol></div>
+
+    <dialog id="sheet" class="rally-sheet" aria-labelledby="sheet-eyebrow">
+      <div class="sheet-head">
+        <span class="label label-magenta" id="sheet-eyebrow">Paused</span>
+        <div class="sheet-tabs" role="tablist" aria-label="Sheet sections">
+          <button role="tab" id="sheet-tab-projects" aria-controls="sheet-projects" aria-selected="true">Projects</button>
+          <button role="tab" id="sheet-tab-controls" aria-controls="sheet-controls" aria-selected="false" tabindex="-1">Controls</button>
+          <button role="tab" id="sheet-tab-settings" aria-controls="sheet-settings" aria-selected="false" tabindex="-1">Settings</button>
+        </div>
+        <button class="sheet-close" data-close-sheet aria-label="Close">×</button>
+      </div>
+      <div class="sheet-body">
+        <section role="tabpanel" id="sheet-projects" class="sheet-panel sheet-projects" aria-labelledby="sheet-tab-projects">
+          <ol id="travel-list" class="project-list" aria-label="Projects, newest first"></ol>
+          <aside class="sheet-map" aria-label="Map of the descent">
+            <svg id="minimap" viewBox="-420 -490 840 980" role="group" aria-label="The downhill course from the latest work at the summit to the earliest work in the valley"><path class="map-mountain" d="M-115-440-264-359-321-240-226-145-311 121-327 272-200 375 239 437 314 303 242 136 359-89 326-252 184-340 23-294Z"/><g id="map-river"></g><g id="map-routes"></g><g id="map-sights"></g><g id="map-car"><path d="M0-3.5 2.5 3 0 1.6-2.5 3Z"/></g></svg>
+            <p><span id="sheet-visits"></span> · <span id="secret-count"></span></p>
+          </aside>
+        </section>
+        <section role="tabpanel" id="sheet-controls" class="sheet-panel" aria-labelledby="sheet-tab-controls" hidden>
+          <dl class="keyboard-guide" id="keyboard-guide">
+            <div><dt><kbd>↑</kbd> <kbd>W</kbd></dt><dd>Accelerate</dd></div>
+            <div><dt><kbd>↓</kbd> <kbd>S</kbd></dt><dd>Brake, then reverse</dd></div>
+            <div><dt><kbd>←</kbd><kbd>→</kbd> <kbd>A</kbd><kbd>D</kbd></dt><dd>Steer</dd></div>
+            <div><dt><kbd>space</kbd></dt><dd>Handbrake, start a slide</dd></div>
+            <div><dt><kbd>E</kbd></dt><dd>Read the project at a lookout</dd></div>
+            <div><dt><kbd>R</kbd></dt><dd>Restart at the last checkpoint</dd></div>
+            <div><dt><kbd>esc</kbd></dt><dd>Pause, projects and settings</dd></div>
+          </dl>
+          <div class="touch-guide">
+            <p><strong>Left thumb</strong> Hold the left or right button to steer.</p>
+            <p><strong>Right thumb</strong> GAS accelerates, BRAKE slows down and reverses, the strip above them is the handbrake.</p>
+          </div>
+          <div id="controls-slot" class="sheet-slot"></div>
+        </section>
+        <section role="tabpanel" id="sheet-settings" class="sheet-panel" aria-labelledby="sheet-tab-settings" hidden>
+          <div class="setting-row">
+            <label for="graphics-quality" class="setting-toggle-label">Graphics</label>
+            <select id="graphics-quality"><option value="eco">Energy saver · 30 FPS</option><option value="balanced">Balanced · 60 FPS</option><option value="high">High detail · 60 FPS</option></select>
+          </div>
+          <div id="sound-setting"></div>
+          <div id="settings-slot" class="sheet-slot"></div>
+        </section>
+      </div>
+      <div class="sheet-foot">
+        <button id="checkpoint-button" class="btn-ghost">↺ Restart at <span id="checkpoint-name">the summit</span><kbd>R</kbd></button>
+        <button id="summit-button" class="btn-ghost">New run</button>
+        <button class="btn-primary" data-close-sheet><span id="sheet-close-label">Back to the road</span><kbd>esc</kbd></button>
+      </div>
     </dialog>
-    <dialog id="help-dialog" class="rally-dialog help-dialog" aria-labelledby="help-title">
-      <div class="dialog-inner"><button class="dialog-close" aria-label="Close driving guide" data-close="help-dialog">×</button><div class="eyebrow">THE DRIVER’S NOTES</div><h2 id="help-title">A little less grip.<br />A long way down.</h2><p>Start with my latest project at the summit and drive down through the years. Each leg has its own bends, ledges and scenery. Use Projects or M to jump straight to any stop. Every coloured lookout saves a checkpoint. Stop there for a closer view, then press E to explore its story while the camera gently sways left and right. Cross the chequered line in the circle before Rowte to start the timer. Pass all nine checkpoints, then cross the finish arch after Highway for fireworks; splits compare against your previous completed descent. Reading pauses the clock. R returns to your checkpoint without resetting the time. New run returns to the start circle for a fresh attempt. Your field notes, checkpoint and last completed run are saved on this device. The mountain also hides a few small secrets away from the road: a light in the trees, smoke behind a ridge. Drive up and stop to take a look.</p><div class="graphics-settings"><label for="graphics-quality">Graphics</label><select id="graphics-quality" aria-describedby="graphics-hint"><option value="eco">Energy saver · 30 FPS</option><option value="balanced">Balanced · 60 FPS</option><option value="high">High detail · 60 FPS</option></select><p id="graphics-hint">Energy saver uses less power. Your choice is saved on this device.</p></div><dl class="keyboard-guide"><div><dt><kbd>↑</kbd> / <kbd>W</kbd></dt><dd>Accelerate</dd></div><div><dt><kbd>↓</kbd> / <kbd>S</kbd></dt><dd>Brake, then reverse</dd></div><div><dt><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd></dt><dd>Steer</dd></div><div><dt><kbd>space</kbd></dt><dd>Handbrake / drift</dd></div><div><dt><kbd>E</kbd></dt><dd>Stop, then explore the project</dd></div><div><dt><kbd>M</kbd></dt><dd>Jump to any project</dd></div><div><dt><kbd>R</kbd></dt><dd>Restart at the last checkpoint</dd></div><div><dt><kbd>esc</kbd></dt><dd>Pause / resume</dd></div></dl><div class="touch-guide"><p><strong>Left half of the screen</strong><br />Two buttons: hold the left one to steer left, the right one to steer right.</p><p><strong>Right half of the screen</strong><br />Hold GAS to accelerate, BRAKE to slow down and reverse. The strip above them is the handbrake. Slide a thumb between zones without lifting.</p></div><p class="help-tip">Build some speed and turn in: the rear slides naturally. Tap the handbrake to help it break loose, then release it and use the throttle to carry the slide. Countersteer to catch it. Keep your speed over the yellow ramps to jump the stream. Landing in the water makes a splash, then returns you to the bank. Enable Sound for splash and explosion effects. A long fall off the mountain ends with a little boom and a return to your checkpoint; normal ramp jumps are safe. Numbered map markers jump straight to projects.</p><div class="dialog-bottom"><button class="primary-button" data-close="help-dialog">Back to it <span>↗</span></button><button class="text-button" id="reset-button">Restart checkpoint ↻</button></div></div>
-    </dialog>
-    <script type="module" src="js/rally/boot.js?v=20261028-resume"></script>
+    <script type="module" src="js/rally/boot.js?v=20261218-lights"></script>
     <script defer src="/_vercel/insights/script.js"></script>
   </body>
 </html>

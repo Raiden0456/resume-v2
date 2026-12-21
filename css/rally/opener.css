@@ -1,0 +1,2 @@
+.stamp[data-kind="opener"] .stamp-title { color: var(--fg-white); font-weight: var(--font-weight-bold); }
+.stamp[data-kind="opener"] .stamp-text { color: var(--fg-secondary); }

@@ -1,0 +1,13 @@
+.tour-chip { position: fixed; z-index: 5; top: calc(var(--hud-top) + 56px); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 0 0.8rem; min-height: 36px; max-width: calc(100% - 48px); padding: 0 0.4rem 0 0.9rem; background: var(--surface-panel); border: 1px solid var(--color-border); border-radius: var(--radius-sm); color: var(--fg-primary); font-size: var(--font-size-sm); white-space: nowrap; }
+.tour-chip-title { overflow: hidden; text-overflow: ellipsis; color: var(--accent-magenta); }
+.tour-chip strong { color: var(--fg-bright); font-weight: var(--font-weight-medium); }
+.tour-chip-button { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 36px; padding: 0 0.6rem; border-left: 1px solid var(--color-border); color: var(--accent-cyan); font-size: var(--font-size-sm); }
+.tour-chip-button:hover { color: var(--accent-blue); }
+.tour-countdown { min-width: 2ch; color: var(--fg-primary); text-align: right; font-variant-numeric: tabular-nums; }
+.is-viewing-project .tour-chip { visibility: hidden; }
+@media (pointer: coarse) {
+  .tour-chip kbd { display: none; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .tour-chip { top: calc(var(--hud-top) + 82px); font-size: var(--font-size-xs); min-height: 34px; }
+}

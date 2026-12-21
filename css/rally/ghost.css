@@ -1,0 +1,15 @@
+.ghost-board { display: grid; gap: 0.6rem; padding: 0.9rem; background: var(--bg-tertiary); border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-variant-numeric: tabular-nums; }
+.ghost-board-title { color: var(--fg-white); font-size: var(--font-size-sm); }
+.ghost-board-list { display: grid; gap: 0.35rem; list-style: none; }
+.ghost-board-list [data-medal="gold"] { --ghost-medal: var(--accent-yellow); }
+.ghost-board-list [data-medal="silver"] { --ghost-medal: var(--fg-bright); }
+.ghost-board-list [data-medal="bronze"] { --ghost-medal: var(--accent-orange); }
+.ghost-board-list li { --ghost-medal: var(--fg-muted); display: grid; grid-template-columns: 1.2rem 5rem 1fr auto; align-items: baseline; gap: 0.6rem; font-size: var(--font-size-sm); }
+.ghost-board-place { color: var(--fg-muted); }
+.ghost-board-time { color: var(--fg-bright); }
+.ghost-board-medal { color: var(--fg-primary); font-size: var(--font-size-xs); text-transform: lowercase; }
+.ghost-board-medal::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--ghost-medal); }
+.ghost-board-list [data-medal="none"] .ghost-board-medal::before { background: none; border: 1px solid var(--ghost-medal); box-sizing: border-box; }
+.ghost-board-date { color: var(--fg-muted); font-size: var(--font-size-xs); }
+.ghost-board .ghost-board-empty, .ghost-board .ghost-board-targets { color: var(--fg-secondary); font-size: var(--font-size-xs); }
+.ghost-board .setting-toggle { background: var(--bg-primary); }

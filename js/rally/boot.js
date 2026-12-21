@@ -8,4 +8,4 @@ const showError = (error) => {
   document.getElementById("retry-button").onclick = () => window.location.reload();
 };
 
-import("./main.js").then((module) => module.start()).catch(showError);
+import("./app.js").then((module) => module.start()).catch(showError);
